@@ -11,6 +11,7 @@ import { kur as pansumanDegistirme } from './pansuman-degistirme';
 import { kur as temizlemeYonu } from './temizleme-yonu';
 import { kur as tamponlama } from './tamponlama';
 import { kur as kapaliAcik } from './kapali-acik';
+import * as D from './dikisler';
 
 export const KAYIT = {
   'basit-tek-tek': basitTekTek,
@@ -23,4 +24,13 @@ export const KAYIT = {
   'temizleme-yonu': temizlemeYonu,
   tamponlama,
   'kapali-acik': kapaliAcik,
+  'basit-devamli': D.basitDevamli,
+  'kilitli-devamli': D.kilitliDevamli,
+  'dikey-matris': D.dikeyMatris,
+  'yatay-matris': D.yatayMatris,
+  'kose-dikisi': D.koseDikisi,
+  intradermal: D.intradermal,
+  'gomulu-dermal': D.gomuluDermal,
+  'sekiz-dikis': D.sekizDikis,
+  'kese-agzi': D.keseAgzi,
 };
