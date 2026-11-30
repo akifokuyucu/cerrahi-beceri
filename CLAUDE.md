@@ -7,7 +7,7 @@ Dikiş ve temel cerrahi beceriler için telefondan açılan, ana ekrana eklenebi
 - `veri/aletler.json` alet kayıtları.
 - `manifest.webmanifest`, `sw.js`, `simge/` PWA dosyaları. `sw.js` içindeki `SURUM` her yayında artırılır; yeni dosya eklenirse `ON_YUKLE` listesine yazılır.
 - `araclar/simge_uret.py` simge PNG'lerini üretir.
-- Yerel önizleme: `.claude/launch.json` (`python -m http.server 8765`).
+- Yerel önizleme: `.claude/launch.json` (`python -m http.server 8781`).
 
 ## Kurallar
 - **Depo herkese açık olacak.** Takipli dosyalara yerel yol, kişisel bilgi (gerçek ad, e-posta), hasta görüntüsü ya da hasta verisi yazılmaz. Commit kimliği: `akifokuyucu` / `38166286+akifokuyucu@users.noreply.github.com`.

@@ -156,7 +156,7 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; outline: none; }
 .k-epi { fill: var(--cilt-ust); }
 .k-der { fill: var(--dermis); }
 .k-yag { fill: var(--yag); }
-.k-yazi { fill: var(--soluk); font-size: 10px; font-family: system-ui, sans-serif; }
+.k-yazi { fill: var(--yazi); opacity: .75; font-size: 9px; font-family: system-ui, sans-serif; }
 .yara-cizgi { fill: var(--yara); opacity: .85; }
 .ip { fill: none; stroke: var(--ip); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .ip-gizli { fill: none; stroke: var(--ip); stroke-width: 2; stroke-dasharray: 4 4; opacity: .55; }

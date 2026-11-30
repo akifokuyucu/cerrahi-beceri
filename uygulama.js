@@ -245,9 +245,9 @@ function basitTekTekAnimasyonu(ust, kes) {
 
   // --- Kesit sahnesi ---
   const Y0 = 40, YE = 50, YD = 95, YB = 150; // yüzey, epidermis altı, dermis altı, yağ altı
-  el(kes, "text", { x: 312, y: 47, "text-anchor": "end", class: "k-yazi" }).textContent = "epidermis";
-  el(kes, "text", { x: 312, y: 76, "text-anchor": "end", class: "k-yazi" }).textContent = "dermis";
-  el(kes, "text", { x: 312, y: 126, "text-anchor": "end", class: "k-yazi" }).textContent = "ciltaltı yağ";
+  el(kes, "text", { x: 14, y: 48, "text-anchor": "start", class: "k-yazi" }).textContent = "epidermis";
+  el(kes, "text", { x: 14, y: 76, "text-anchor": "start", class: "k-yazi" }).textContent = "dermis";
+  el(kes, "text", { x: 14, y: 126, "text-anchor": "start", class: "k-yazi" }).textContent = "ciltaltı yağ";
   const katmanlar = [];
   for (const taraf of [-1, 1]) for (const [ya, yb, sinif] of [[Y0, YE, "k-epi"], [YE, YD, "k-der"], [YD, YB, "k-yag"]])
     katmanlar.push({ taraf, ya, yb, e: el(kes, "polygon", { class: sinif }) });
@@ -298,7 +298,7 @@ function basitTekTekAnimasyonu(ust, kes) {
     // Kuyruk (giriş tarafındaki ip ucu): çekilince kısalır, kesilince daha da kısalır
     const kuyruk = p < 2 ? 34 : p < 3 ? ara(34, 14, p - 2) : ara(14, 6, kes5);
     const dugumVar = p > 3;
-    const dx = CX - 4; // düğümün kesitteki yeri
+    const dx = xL + 6; // düğüm, üstten görünümdeki gibi giriş tarafında
     if (!dugumVar) {
       kKuyruk.setAttribute("d", `M ${xL} ${Y0} L ${xL - kuyruk * 0.6} ${Y0 - kuyruk}`);
       kDugum.style.visibility = "hidden";
@@ -307,7 +307,7 @@ function basitTekTekAnimasyonu(ust, kes) {
       kDugum.setAttribute("cx", dx); kDugum.setAttribute("cy", ky);
       kDugum.style.visibility = "visible";
       kDugum.style.opacity = c;
-      kKuyruk.setAttribute("d", `M ${xL} ${Y0} Q ${CX - 14} ${Y0 - 9 - evers} ${dx} ${ky} M ${xR} ${Y0} Q ${CX + 14} ${Y0 - 9 - evers} ${dx} ${ky}` +
+      kKuyruk.setAttribute("d", `M ${xL} ${Y0} L ${dx} ${ky} M ${xR} ${Y0} Q ${CX + 4} ${ky - 4} ${dx} ${ky}` +
         ` M ${dx} ${ky} l ${-kuyruk * 0.5} ${-kuyruk} M ${dx} ${ky} l ${kuyruk * 0.5} ${-kuyruk}`);
     }
 
@@ -397,7 +397,7 @@ function basitTekTekAnimasyonu(ust, kes) {
   }
   function kare(t) {
     if (!oynuyor) return;
-    const dt = Math.min(100, t - son); son = t;
+    const dt = Math.min(250, t - son); son = t; // sekme arka plandayken büyük sıçrama olmasın
     p = Math.min(SON, p + dt / ADIM_SURESI * HIZLAR[hiz]);
     if (p >= SON) oynuyor = false;
     guncelle();
