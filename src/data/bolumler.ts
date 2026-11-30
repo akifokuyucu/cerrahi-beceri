@@ -6,7 +6,7 @@ export const BOLUMLER: Bolum[] = [
   { id: 'materyal', ad: 'Dikiş materyali', ikon: '🧵', ozet: 'İplik, numara, iğne', hazir: true },
   { id: 'dikis', ad: 'Dikiş teknikleri', ikon: '🪡', ozet: 'Üstten ve kesit animasyon', hazir: true },
   { id: 'yaklasim', ad: 'Yaraya yaklaşım', ikon: '🩹', ozet: 'Değerlendirme → kapama' },
-  { id: 'bakim', ad: 'Yara bakımı ve pansuman', ikon: '🧴', ozet: 'İyileşme, TIME, dikiş alma' },
+  { id: 'bakim', ad: 'Yara bakımı ve pansuman', ikon: '🧴', ozet: 'Pansuman, tamponlama, dikiş alma', hazir: true },
   { id: 'akg', ad: 'Arter kan gazı', ikon: '🩸', ozet: 'Alma ve yorum' },
   { id: 'videolar', ad: 'Videolar', ikon: '▶️', ozet: 'Doğrulanmış bağlantılar' },
   { id: 'ilerleme', ad: 'İlerleme', ikon: '✅', ozet: 'Öğrenilenleri işaretle' },
