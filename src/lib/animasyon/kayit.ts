@@ -7,6 +7,10 @@ import { kur as igneKesitleri } from './igne-kesitleri';
 import { kur as egrilik } from './egrilik';
 import { kur as igneTutma } from './igne-tutma';
 import { kur as uspOlcegi } from './usp-olcegi';
+import { kur as pansumanDegistirme } from './pansuman-degistirme';
+import { kur as temizlemeYonu } from './temizleme-yonu';
+import { kur as tamponlama } from './tamponlama';
+import { kur as kapaliAcik } from './kapali-acik';
 
 export const KAYIT = {
   'basit-tek-tek': basitTekTek,
@@ -15,4 +19,8 @@ export const KAYIT = {
   egrilik,
   'igne-tutma': igneTutma,
   'usp-olcegi': uspOlcegi,
+  'pansuman-degistirme': pansumanDegistirme,
+  'temizleme-yonu': temizlemeYonu,
+  tamponlama,
+  'kapali-acik': kapaliAcik,
 };

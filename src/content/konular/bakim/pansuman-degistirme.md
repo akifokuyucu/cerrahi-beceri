@@ -28,6 +28,10 @@ kaynaklar: [nice-ng125, complex-dressing, aafp-yara]
 8. **Yeni pansuman:** kesiyi her yandan birkaç santimetre aşacak boyda; gergin değil, cilde düz.
 9. **Kayıt:** tarih ve saat, yaranın görünümü, akıntı, yapılan işlem, bir sonraki değişim.
 
+::animasyon pansuman-degistirme::
+
+::animasyon temizleme-yonu::
+
 ## Uyarı işaretleri (kıdemliye haber ver)
 - Pürülan akıntı, yayılan kızarıklık, ateş: **yüzeyel cerrahi alan enfeksiyonu** olabilir.
 - Laparotomi kesisinden **artan, pembe-sulu (serosanginöz) akıntı**: fasya ayrılmasının (dehisens) erken işareti olabilir.

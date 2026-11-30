@@ -15,4 +15,6 @@ kaynaklar: [wet-to-moist, wounds-canada, nice-esmpb2]
 8. **Kayıt:** konulan parça sayısı. Derinliği 1 cm'den fazla olan boşlukta çıkan ve giren parça sayısı mutlaka yazılır.
 9. Sıklık: genellikle günde bir ya da iki kez, ya da hekim istemine göre.
 
+::animasyon tamponlama::
+
 Not: gazlı bez tamponun modern alternatiflerden (aljinat, köpük, negatif basınçlı yara tedavisi) üstün olduğu gösterilmemiştir; aljinat tamponun çıkarılması daha az ağrılı bulunmuştur. Seçim yaranın değerlendirmesine ve kurumun olanağına göre yapılır.

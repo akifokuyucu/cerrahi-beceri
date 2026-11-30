@@ -13,3 +13,5 @@ Bu terimler kliniklere göre farklı kullanılır. Sitede üçü ayrı anlatıl�
 | Nerede | Cerrahi kesilerin çoğu, ilk 48 saat | Yüz, saçlı deri; ilk 24–48 saatten sonra kuru ve akıntısız yara | Apse boşluğu, açılmış yara, pilonidal sinüs (açık bırakılan), kirli yara |
 | Amaç | Yarayı dış kirden, sürtünmeden korumak; akıntıyı emmek | Yarayı izlemek kolay; yüzde pansumana gerek yok | Boşluğu tabandan doldurmak, akıntıyı almak, kenarların erken kapanmasını önlemek |
 | Dikkat | Islanır ya da gevşerse değiştirilir; flaster cildi zedelemesin | Sürtünme ve kirlenme; hasta yarayı kurcalamasın | Gazlı bez sayısı; tampon ne çok sıkı ne gevşek |
+
+::animasyon kapali-acik::
