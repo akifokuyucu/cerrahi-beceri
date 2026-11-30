@@ -5,7 +5,11 @@ export const NS = 'http://www.w3.org/2000/svg';
 
 export function el(ebeveyn, ad, oz = {}) {
   const e = document.createElementNS(NS, ad);
-  for (const k in oz) e.setAttribute(k, oz[k]);
+  for (const k in oz) {
+    // CSS sınıfı bu iki özelliği ezer; çizimde verilen değer geçerli olsun diye satır içi stil olarak yazılır
+    if (k === 'stroke-width' || k === 'stroke-dasharray') e.style.setProperty(k, String(oz[k]));
+    else e.setAttribute(k, oz[k]);
+  }
   ebeveyn.appendChild(e);
   return e;
 }
@@ -92,3 +96,20 @@ export function usttenKur(svg) {
   guncelle(0);
   return { CX, guncelle, yara };
 }
+
+/** p'den o anki adımı (k) ve adım içindeki ilerlemeyi (f, 0..1) çıkarır. k = 0 başlangıç. */
+export function adimi(p) {
+  if (p <= 0) return { k: 0, f: 1 };
+  const k = Math.ceil(p - 1e-9);
+  return { k, f: sinir(p - (k - 1), 0, 1) };
+}
+
+/** Çember yayı yolu: merkez (cx, cy), yarıçap r, a0 → a1 derece (SVG yönü: 0° sağ, 90° aşağı). */
+export function yayYolu(cx, cy, r, a0, a1) {
+  const n = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = n(a0), [x1, y1] = n(a1);
+  const buyuk = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  const yon = a1 > a0 ? 1 : 0;
+  return `M ${x0} ${y0} A ${r} ${r} 0 ${buyuk} ${yon} ${x1} ${y1}`;
+}
+export const nokta = (cx, cy, r, a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];

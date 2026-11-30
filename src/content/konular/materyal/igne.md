@@ -17,6 +17,8 @@ kaynaklar: [medtronic-igne, ethicon-katalog, corza, bbraun, zuber]
 | Yarıçap | Radius | İğnenin parçası olduğu dairenin yarıçapı |
 | Tel çapı | Wire diameter | İğnenin kalınlığı |
 
+::animasyon igne-anatomisi::
+
 ## Eğrilik
 
 | Eğrilik | Nerede |
@@ -30,6 +32,8 @@ kaynaklar: [medtronic-igne, ethicon-katalog, corza, bbraun, zuber]
 
 Kural: boşluk ne kadar derin ve darsa eğrilik o kadar artar.
 
+::animasyon egrilik::
+
 ## Uç ve kesit tipi
 
 | Tip | İngilizce | Kesit | Nerede | Neden |
@@ -41,6 +45,8 @@ Kural: boşluk ne kadar derin ve darsa eğrilik o kadar artar.
 | Künt uçlu | Blunt point | Yuvarlak, küt uç | Karaciğer, böbrek, fasya kapama | Gevrek dokuyu kesmez; ekibi iğne batmasına karşı korur |
 | Spatula | Spatula | Yassı | Göz | Doku katmanı içinde ilerler |
 
+::animasyon igne-kesitleri::
+
 ## İğne nasıl tutulur
 - Portegü iğneyi **gövdenin arka üçte biri ile ortası arasından** tutar.
 - **Arka uçtan** tutulmaz: iğne eğilir ya da iplik kopar.
@@ -48,6 +54,8 @@ Kural: boşluk ne kadar derin ve darsa eğrilik o kadar artar.
 - Portegünün ucuyla, iğneye dik açıyla tutulur.
 - İğne **eğriliğini izleyerek** bilekle döndürülür; itilerek değil. Zorlanırsa iğne eğilir, delik büyür.
 - Güvenlik: iğne çıplak elle tutulmaz, penset ya da portegüyle alınır; kullanılan iğne açıkta bırakılmaz; ameliyat sonunda sayılır.
+
+::animasyon igne-tutma::
 
 ## Paketin üzerinde ne yazar
 

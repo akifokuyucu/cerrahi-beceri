@@ -20,6 +20,8 @@ kaynaklar: [usask, bbraun, msd-iplik, tidsskriftet]
 | 6-0 | 0,7 | 0,07–0,09 | Yüz, ince damar |
 | 7-0 ve altı | 0,5 ve altı | < 0,07 | Damar, mikrocerrahi |
 
+::animasyon usp-olcegi::
+
 Not: aralıklar madde tipine (emilen / emilmeyen, doğal / sentetik) göre biraz değişir; kesin değer üreticinin prospektüsündedir.
 
 Kural: dokunun gücünü taşıyan **en ince** iplik seçilir. İplik dokudan güçlü olmamalıdır; ince iplik daha az doku tepkisi ve daha az iz demektir.
