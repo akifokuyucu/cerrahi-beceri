@@ -1,0 +1,111 @@
+{
+  "aciklama": "Faz A: kaynak öğrenme planındaki alet tablolarından 10 alet. Metin tablodan olduğu gibi taşındı; kaynakta olmayan alan boş bırakıldı.",
+  "aileler": {
+    "kesici": "Kesici aletler",
+    "tutucu": "Tutan ve kavrayan aletler",
+    "klemp": "Hemostatik klempler",
+    "ekartor": "Ekartörler"
+  },
+  "aletler": [
+    {
+      "id": "bisturi",
+      "tr": "Bistüri",
+      "takma": "neşter",
+      "en": "Scalpel",
+      "aile": "kesici",
+      "kullanim": "Kesi",
+      "koken": "Bistüri: Fransızca bistouri; İtalyan Pistoia kentinin bıçaklarına bağlanır. Neşter: Farsça nişter. Scalpel: Latince scalpellum (scalpere = oymak)",
+      "cizim": "bisturi"
+    },
+    {
+      "id": "metzenbaum",
+      "tr": "Metzenbaum makası",
+      "takma": "",
+      "en": "Metzenbaum scissors (\"Metz\")",
+      "aile": "kesici",
+      "kullanim": "Doku diseksiyonu, ince",
+      "koken": "Myron Metzenbaum, ABD cerrahı (1930'lar). İplik kesmek için kullanılmaz",
+      "cizim": "makas"
+    },
+    {
+      "id": "mayo-makas",
+      "tr": "Mayo makası",
+      "takma": "",
+      "en": "Mayo scissors",
+      "aile": "kesici",
+      "kullanim": "Kalın doku, fasya, iplik",
+      "koken": "Mayo kardeşler, Mayo Clinic",
+      "cizim": "makas"
+    },
+    {
+      "id": "mayo-hegar",
+      "tr": "Mayo-Hegar portegü",
+      "takma": "",
+      "en": "Mayo-Hegar needle holder",
+      "aile": "tutucu",
+      "kullanim": "Standart",
+      "koken": "Alfred Hegar, Alman jinekolog",
+      "cizim": "portegu"
+    },
+    {
+      "id": "adson",
+      "tr": "Adson penseti",
+      "takma": "",
+      "en": "Adson forceps",
+      "aile": "tutucu",
+      "kullanim": "Cilt dikişinde ince tutuş",
+      "koken": "Alfred W. Adson, Mayo nöroşirürjiyeni",
+      "cizim": "penset"
+    },
+    {
+      "id": "allis",
+      "tr": "Allis klempi",
+      "takma": "",
+      "en": "Allis clamp",
+      "aile": "tutucu",
+      "kullanim": "Doku tutma (biraz travmatik)",
+      "koken": "Oscar H. Allis, Philadelphia cerrahı",
+      "cizim": "klemp"
+    },
+    {
+      "id": "mosquito",
+      "tr": "Mosquito (sivrisinek) klemp",
+      "takma": "sivrisinek",
+      "en": "Halsted mosquito",
+      "aile": "klemp",
+      "kullanim": "En küçük, ince damar",
+      "koken": "William S. Halsted, Johns Hopkins; \"sivrisinek\" küçüklüğünden",
+      "cizim": "klemp"
+    },
+    {
+      "id": "kelly",
+      "tr": "Kelly klempi",
+      "takma": "",
+      "en": "Kelly clamp",
+      "aile": "klemp",
+      "kullanim": "Orta boy, dişler ucun yarısında",
+      "koken": "Howard A. Kelly, Johns Hopkins jinekoloğu",
+      "cizim": "klemp"
+    },
+    {
+      "id": "kocher",
+      "tr": "Kocher",
+      "takma": "koher",
+      "en": "Kocher clamp",
+      "aile": "klemp",
+      "kullanim": "Ucunda diş var, fasya tutar",
+      "koken": "Emil Theodor Kocher, Bern; 1909 Nobel (tiroid çalışmaları)",
+      "cizim": "klemp"
+    },
+    {
+      "id": "farabeuf",
+      "tr": "Farabeuf ekartörü",
+      "takma": "",
+      "en": "Army-Navy / Farabeuf retractor",
+      "aile": "ekartor",
+      "kullanim": "Yüzeyel, iki uçlu",
+      "koken": "Louis H. Farabeuf, Paris anatomisti",
+      "cizim": "ekartor"
+    }
+  ]
+}
