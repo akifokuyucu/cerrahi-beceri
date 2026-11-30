@@ -247,3 +247,6 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; outline: none; }
   .kart { transition: none; }
 }
 .sayfa-baslik { font-size: 1.35rem; margin: 0 0 6px; }
+.ilkeler summary { cursor: pointer; }
+.ilkeler .metin { margin-top: 6px; }
+.ilkeler .metin ul { margin: 0; }

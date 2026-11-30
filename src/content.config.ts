@@ -25,6 +25,10 @@ const dikisler = defineCollection({
     ne: z.string(),
     dikkat: z.string(),
     animasyon: z.string().optional(), // src/data/animasyonlar.ts kimliği
+    // Sayfa başlıkları (içerik eklendikçe doldurulur; boşsa "hazırlanıyor" yazar)
+    iplikIgne: z.string().optional(),
+    hatalar: z.array(z.string()).default([]),
+    fark: z.string().optional(),
   }),
 });
 

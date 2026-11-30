@@ -1,24 +1,60 @@
 ---
-import { getCollection } from 'astro:content';
+// Dikiş tekniği sayfası: ne zaman / nasıl / iplik ve iğne / sık hatalar / animasyon / benzer teknikle farkı.
+import { getCollection, getEntry } from 'astro:content';
 import Duzen from '../../layouts/Duzen.astro';
 import Animasyon from '../../components/Animasyon.astro';
+import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
+import { ANIMASYONLAR } from '../../data/animasyonlar';
 import { KAYNAK_GRUPLARI } from '../../data/kaynaklar';
 import { yol } from '../../lib/yol';
 
 export async function getStaticPaths() {
   const dikisler = await getCollection('dikisler');
-  return dikisler.map((d) => ({ params: { dikis: d.id }, props: { d: d.data, id: d.id } }));
+  return dikisler.map((d) => ({ params: { dikis: d.id }, props: { d: d.data } }));
 }
-const { d, id } = Astro.props;
+const { d } = Astro.props;
+const ilkeler = await getEntry('konular', 'dikis/ortak-ilkeler');
+const anim = d.animasyon ? ANIMASYONLAR[d.animasyon] : undefined;
+const BOS = 'Bu başlığın metni hazırlanıyor.';
 ---
 <Duzen baslik={d.tr} ust={yol('dikis/')} aciklama={`${d.tr} (${d.en}): ${d.ne}`} taslak kaynaklar={KAYNAK_GRUPLARI.dikis}>
   <section class="teknik-bilgi">
     <h2>{d.tr}</h2>
     <p class="en">{d.en}</p>
-    <p><b>Ne zaman:</b> {d.ne}</p>
     {d.dikkat && <p><b>Dikkat:</b> {d.dikkat}</p>}
   </section>
-  {d.animasyon
-    ? <Animasyon id={d.animasyon} />
-    : <p class="yakinda-sayfa">Bu tekniğin animasyonu yakında eklenecek.</p>}
+
+  {ilkeler?.rendered?.html && (
+    <details class="kutu ilkeler" open>
+      <summary><b>Ortak ilkeler</b> (her dikiş için)</summary>
+      <IcerikGovdesi html={ilkeler.rendered.html} />
+    </details>
+  )}
+
+  <div class="metin">
+    <h2>Ne zaman</h2>
+    <p>{d.ne}</p>
+
+    <h2>Nasıl</h2>
+    {anim ? (
+      <>
+        <ol>{anim.adimlar.slice(1).map((m) => <li>{m.replace(/^\d+\.\s*/, '')}</li>)}</ol>
+        {anim.taslak && <p class="not">Adımlar animasyonla aynı numaralıdır; yazılar taslaktır.</p>}
+      </>
+    ) : <p class="bos-baslik">{BOS}</p>}
+
+    <h2>İplik ve iğne</h2>
+    <p class:list={[{ 'bos-baslik': !d.iplikIgne }]}>{d.iplikIgne ?? BOS}</p>
+
+    <h2>Sık hatalar</h2>
+    {d.hatalar.length ? <ul>{d.hatalar.map((h) => <li>{h}</li>)}</ul> : <p class="bos-baslik">{BOS}</p>}
+
+    <h2>Animasyon</h2>
+  </div>
+  {d.animasyon ? <Animasyon id={d.animasyon} /> : <p class="bos-baslik">Bu tekniğin animasyonu yakında eklenecek.</p>}
+
+  <div class="metin">
+    <h2>Benzer teknikle farkı</h2>
+    <p class:list={[{ 'bos-baslik': !d.fark }]}>{d.fark ?? BOS}</p>
+  </div>
 </Duzen>
