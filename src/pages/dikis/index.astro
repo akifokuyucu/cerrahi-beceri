@@ -1,0 +1,19 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import { yol } from '../../lib/yol';
+
+const dikisler = await getCollection('dikisler');
+const konu = await getEntry('konular', 'dikis');
+const { Content } = konu ? await render(konu) : { Content: null };
+---
+<Duzen baslik="Dikiş teknikleri" ust={yol()}>
+  <ul class="liste">
+    {dikisler.map((d) => (
+      <li class:list={[{ secili: d.data.animasyon }]}>
+        <a href={yol(`dikis/${d.id}/`)}><span>{d.data.tr}<br><small>{d.data.en}</small></span><small>{d.data.animasyon ? 'Animasyon var' : 'Yakında'}</small></a>
+      </li>
+    ))}
+  </ul>
+  {Content && <div class="metin"><Content /></div>}
+</Duzen>

@@ -1,20 +1,23 @@
 # Cerrahi Beceri
 
-Dikiş ve temel cerrahi beceriler için telefondan açılan, ana ekrana eklenebilen, çevrimdışı çalışan tek sayfalık statik site (PWA). Framework yok: düz HTML, CSS, JS. Veri elle yazılan JSON dosyalarında (`veri/`). Sunucu, giriş, veritabanı yok; ilerleme telefonun kendi hafızasında (localStorage) durur.
+Dikiş ve temel cerrahi beceriler için telefondan açılan, ana ekrana eklenebilen, çevrimdışı çalışan çok sayfalı statik site (PWA). Astro 7 ile derlenir, framework entegrasyonu yok: sayfalar `.astro`, etkileşim bileşen içindeki `<script>`. Sunucu, giriş, veritabanı yok; ilerleme telefonun kendi hafızasında (localStorage) durur.
 
-## Dosyalar
-- `index.html` sayfa, `stil.css` görünüm, `uygulama.js` davranış (bölümler, kartlar, animasyon).
-- `veri/aletler.json` alet kayıtları.
-- `manifest.webmanifest`, `sw.js`, `simge/` PWA dosyaları. `sw.js` içindeki `SURUM` her yayında artırılır; yeni dosya eklenirse `ON_YUKLE` listesine yazılır.
-- `araclar/simge_uret.py` simge PNG'lerini üretir.
-- Yerel önizleme: `.claude/launch.json` (`python -m http.server 8781`).
+## Yapı
+- `src/pages/`: `/` ana sayfa, `/aletler/` liste, `/aletler/kartlar/`, `/aletler/<id>/`, `/dikis/`, `/dikis/<id>/`, henüz dolmayan bölümler `[bolum].astro` ("yakında"). `sw.js.ts` service worker'ı derlemede üretir (sayfa listesi otomatik).
+- `src/data/`: `aletler.json`, `dikisler.json` (tablo verisi), `bolumler.ts` (ana sayfa kartları).
+- `src/content/konular/`: konu metinleri (Markdown); şema `src/content.config.ts`.
+- `src/components/`: `AletKartlari`, `AletCizimi`, `BasitTekTekAnimasyon` (çizim mantığı `src/lib/basit-tek-tek.ts`).
+- `public/`: `manifest.webmanifest`, `simge/` (PNG'ler `npm run simge` ile üretilir).
+- İç bağlantılar hep `yol()` ile (`src/lib/yol.ts`); site alt klasörde yayınlanınca bozulmasın.
+- Komutlar: `npm run build` (çıktı `dist/`), önizleme `.claude/launch.json` (`astro preview`, port 8781).
+- Yayın: `.github/workflows/yayin.yml` (GitHub Pages, `main` dalı; adres depo adından çıkar).
 
 ## Kurallar
 - **Depo herkese açık olacak.** Takipli dosyalara yerel yol, kişisel bilgi (gerçek ad, e-posta), hasta görüntüsü ya da hasta verisi yazılmaz. Commit kimliği: `akifokuyucu` / `38166286+akifokuyucu@users.noreply.github.com`.
-- **Tıbbi içerik depo sahibinindir.** Metin, kaynak öğrenme planındaki tablodan olduğu gibi taşınır; kendiliğinden düzeltilmez, "iyileştirilmez", eklenmez. Kaynakta olmayan bilgi (ör. takma ad) uydurulmaz, boş bırakılır. Öneri varsa sorulur.
+- **Tıbbi içerik depo sahibinindir.** Metin kaynak öğrenme planından olduğu gibi taşınır; kendiliğinden düzeltilmez, "iyileştirilmez", eklenmez. Kaynakta olmayan bilgi (ör. takma ad) uydurulmaz, boş bırakılır. Öneri varsa sorulur.
 - **Video bağlantısı** yalnızca açılıp doğrulanmışsa yazılır; tahmini adres konmaz.
 - **GitHub deposu açma, remote ekleme, push = yayın.** Yalnızca depo sahibi açıkça "yayınla" dediğinde.
-- Görünüm değişikliği önce yerelde (mobil önizleme) gösterilir.
+- Görünüm değişikliği önce yerelde (mobil önizleme) gösterilir. Gereksiz paket eklenmez.
 
 ## Fazlar
 A kaba hat (ana sayfa, 10 alet Kartlar modu, basit tek tek dikiş animasyonu, PWA) → B metin içeriği → C alet platformu (40 alet, 6 mod) → D animasyonlar → E videolar → F cila. Çıkış ölçütleri plan dosyasında.

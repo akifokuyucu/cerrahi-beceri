@@ -1,0 +1,41 @@
+---
+// Basit şematik alet çizimleri (yer tutucu). Gerçekçi görsel Faz C'nin işi.
+interface Props { tur: string }
+const { tur } = Astro.props;
+---
+<svg viewBox="0 0 300 120" role="img" aria-label="Şematik alet çizimi" class="alet-cizim">
+  {tur === 'bisturi' && (
+    <g>
+      <rect x="20" y="52" width="150" height="16" rx="5" class="metal" />
+      <path d="M170 54 L220 50 Q262 50 282 62 Q250 70 170 66 Z" class="metal" />
+    </g>
+  )}
+  {tur === 'makas' && (
+    <g>
+      <circle cx="38" cy="40" r="16" class="halka" /><circle cx="38" cy="82" r="16" class="halka" />
+      <path d="M52 48 L150 62 L282 54" class="metal-cizgi" /><path d="M52 74 L150 58 L282 66" class="metal-cizgi" />
+      <circle cx="150" cy="60" r="4" class="metal" />
+    </g>
+  )}
+  {(tur === 'portegu' || tur === 'klemp') && (
+    <g>
+      <circle cx="38" cy="40" r="16" class="halka" /><circle cx="38" cy="82" r="16" class="halka" />
+      <path d={tur === 'portegu' ? 'M52 48 L200 62 L270 58' : 'M52 48 L150 62 L282 58'} class="metal-cizgi" />
+      <path d={tur === 'portegu' ? 'M52 74 L200 58 L270 62' : 'M52 74 L150 58 L282 62'} class="metal-cizgi" />
+      <path d="M86 52 l6 -4 l6 4 l6 -4 l6 4" class="metal-ince" />
+      <circle cx={tur === 'portegu' ? 200 : 150} cy="60" r="4" class="metal" />
+    </g>
+  )}
+  {tur === 'penset' && (
+    <g>
+      <path d="M20 60 L280 44" class="metal-cizgi" /><path d="M20 60 L280 76" class="metal-cizgi" />
+      <path d="M110 56 h30 M110 66 h30" class="metal-ince" />
+    </g>
+  )}
+  {tur === 'ekartor' && (
+    <g>
+      <path d="M40 30 L40 60 L260 60 L260 90" class="metal-cizgi" />
+      <path d="M28 30 h24 M248 90 h24" class="metal-cizgi" />
+    </g>
+  )}
+</svg>

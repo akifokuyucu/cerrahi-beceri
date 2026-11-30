@@ -1,10 +1,10 @@
-"""Simge PNG'lerini üretir: simge/simge-192.png, simge-512.png, simge-maskable-512.png, apple-touch-icon.png.
-Çizim simge/simge.svg ile aynı: koyu yeşil zemin, beyaz kavisli iğne ve ip. Çalıştır: python araclar/simge_uret.py
+"""Simge PNG'lerini üretir: public/simge/simge-192.png, simge-512.png, simge-maskable-512.png, apple-touch-icon.png.
+Çizim public/simge/simge.svg ile aynı: koyu yeşil zemin, beyaz kavisli iğne ve ip. Çalıştır: python araclar/simge_uret.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-KOK = Path(__file__).resolve().parent.parent / "simge"
+KOK = Path(__file__).resolve().parent.parent / "public" / "simge"
 ZEMIN = (15, 92, 87, 255)
 BEYAZ = (255, 255, 255, 255)
 IP = (159, 226, 216, 255)

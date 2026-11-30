@@ -1,0 +1,82 @@
+---
+// Kartlar modu: görsel önde, dokununca çevrilir. Tüm kartlar sunucuda çizilir, betik birini gösterir.
+import AletCizimi from './AletCizimi.astro';
+
+interface Alet { id: string; tr: string; takma: string; en: string; aile: string; kullanim: string; koken: string; cizim: string }
+interface Props { aletler: Alet[]; aileler: Record<string, string> }
+const { aletler, aileler } = Astro.props;
+---
+<div class="kartlar" data-kartlar>
+  <p class="sayac" data-sayac>1 / {aletler.length}</p>
+  <div class="kart-sahne">
+    {aletler.map((a, i) => (
+      <button class="kart" type="button" data-kart hidden={i !== 0} aria-label="Alet kartı, çevirmek için dokun">
+        <span class="yuz on">
+          <AletCizimi tur={a.cizim} />
+          <span class="etiket">{aileler[a.aile] ?? a.aile}</span>
+          <span class="ipucu">Bu alet ne? Dokun, çevir.</span>
+        </span>
+        <span class="yuz arka">
+          <span class="kart-ad">{a.tr}</span>
+          <span class="en">{a.en}</span>
+          <span class="satirlar">
+            {a.takma && <span class="satir"><span class="ad">Serviste</span>{a.takma}</span>}
+            <span class="satir"><span class="ad">Aile</span>{aileler[a.aile] ?? a.aile}</span>
+            <span class="satir"><span class="ad">Ne için</span>{a.kullanim}</span>
+            <span class="satir"><span class="ad">Adın kökeni</span>{a.koken}</span>
+          </span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <div class="dugmeler">
+    <button class="dugme" type="button" data-git="-1" aria-label="Önceki alet">‹ Önceki</button>
+    <button class="dugme ana" type="button" data-cevir>Çevir</button>
+    <button class="dugme" type="button" data-git="1" aria-label="Sonraki alet">Sonraki ›</button>
+    <button class="dugme" type="button" data-karistir>🔀 Karıştır</button>
+  </div>
+</div>
+
+<script>
+  for (const kok of document.querySelectorAll<HTMLElement>('[data-kartlar]')) {
+    const sahne = kok.querySelector<HTMLElement>('.kart-sahne')!;
+    let kartlar = [...kok.querySelectorAll<HTMLButtonElement>('[data-kart]')];
+    const sayac = kok.querySelector<HTMLElement>('[data-sayac]')!;
+    let i = 0;
+
+    const ciz = () => {
+      kartlar.forEach((k, j) => {
+        k.hidden = j !== i;
+        if (j !== i) k.classList.remove('cevrik');
+      });
+      sayac.textContent = `${i + 1} / ${kartlar.length}`;
+    };
+    const git = (d: number) => { i = (i + d + kartlar.length) % kartlar.length; ciz(); };
+    const cevir = () => {
+      const k = kartlar[i];
+      k.classList.toggle('cevrik');
+      k.setAttribute('aria-label', k.classList.contains('cevrik') ? (k.querySelector('.kart-ad')?.textContent ?? '') : 'Alet kartı, çevirmek için dokun');
+    };
+
+    kartlar.forEach((k) => k.addEventListener('click', cevir));
+    kok.querySelector('[data-cevir]')!.addEventListener('click', cevir);
+    kok.querySelectorAll<HTMLElement>('[data-git]').forEach((d) => d.addEventListener('click', () => git(Number(d.dataset.git))));
+    kok.querySelector('[data-karistir]')!.addEventListener('click', () => {
+      for (let k = kartlar.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [kartlar[k], kartlar[j]] = [kartlar[j], kartlar[k]];
+      }
+      kartlar.forEach((k) => sahne.appendChild(k));
+      i = 0; ciz();
+    });
+
+    // Parmakla sola / sağa kaydırınca kart değişir
+    let x0: number | null = null;
+    sahne.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sahne.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 60) { e.preventDefault(); git(dx < 0 ? 1 : -1); }
+    });
+  }
+</script>

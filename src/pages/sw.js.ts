@@ -1,0 +1,67 @@
+// Service worker derleme sırasında üretilir (dist/sw.js): sayfa listesi ve alt klasör (base) buradan gelir.
+// - Kurulumda tüm sayfalar ve onların kullandığı /_astro/ dosyaları önbelleğe alınır → internetsiz açılır.
+// - Kullanımda önce ağ, ağ yoksa önbellek: güncellemeler hemen görünür.
+// - SURUM her derlemede değişir; eski önbellek silinir.
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import aletVerisi from '../data/aletler.json';
+import { BOLUMLER } from '../data/bolumler';
+
+export const GET: APIRoute = async () => {
+  const B = import.meta.env.BASE_URL;
+  const dikisler = await getCollection('dikisler');
+  const sayfalar = [
+    '',
+    ...BOLUMLER.map((b) => `${b.id}/`),
+    'aletler/kartlar/',
+    ...aletVerisi.aletler.map((a) => `aletler/${a.id}/`),
+    ...dikisler.map((d) => `dikis/${d.id}/`),
+  ];
+  const dosyalar = [
+    'manifest.webmanifest',
+    'simge/simge.svg', 'simge/simge-192.png', 'simge/simge-512.png', 'simge/apple-touch-icon.png',
+  ];
+  const ON_YUKLE = [...sayfalar, ...dosyalar].map((p) => B + p);
+  const SURUM = Date.now().toString(36);
+
+  const kod = `const SURUM = ${JSON.stringify(SURUM)};
+const ONBELLEK = "cerrahi-beceri-" + SURUM;
+const ON_YUKLE = ${JSON.stringify(ON_YUKLE)};
+
+self.addEventListener("install", (e) => {
+  e.waitUntil((async () => {
+    const c = await caches.open(ONBELLEK);
+    await c.addAll(ON_YUKLE);
+    // Sayfaların kullandığı derlenmiş CSS/JS dosyalarını da al
+    const ekler = new Set();
+    for (const istek of await c.keys()) {
+      const y = await c.match(istek);
+      if (!y || !(y.headers.get("content-type") || "").includes("text/html")) continue;
+      const html = await y.text();
+      for (const m of html.matchAll(/(?:href|src)="([^"]*\\/_astro\\/[^"]+)"/g)) ekler.add(new URL(m[1], istek.url).href);
+    }
+    await c.addAll([...ekler]);
+  })());
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((adlar) => Promise.all(
+    adlar.filter((a) => a.startsWith("cerrahi-beceri-") && a !== ONBELLEK).map((a) => caches.delete(a)))));
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (e) => {
+  const istek = e.request;
+  if (istek.method !== "GET" || new URL(istek.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(istek).then((yanit) => {
+      if (yanit.ok) { const kopya = yanit.clone(); caches.open(ONBELLEK).then((c) => c.put(istek, kopya)); }
+      return yanit;
+    }).catch(() => caches.match(istek, { ignoreSearch: true })
+      .then((y) => y || (istek.mode === "navigate" ? caches.match(${JSON.stringify(B)}) : Response.error())))
+  );
+});
+`;
+  return new Response(kod, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } });
+};

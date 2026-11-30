@@ -1,0 +1,51 @@
+---
+import '../styles/genel.css';
+import { yol } from '../lib/yol';
+
+interface Props {
+  baslik: string;      // üst çubukta görünen ad
+  ust?: string;        // geri düğmesinin gideceği sayfa (yoksa geri düğmesi yok)
+  aciklama?: string;
+}
+const { baslik, ust, aciklama = 'Dikiş ve temel cerrahi beceriler: aletler, düğüm, dikiş teknikleri, yara bakımı.' } = Astro.props;
+const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Beceri`;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content={aciklama}>
+  <meta name="theme-color" content="#0f5c57" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1716" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cerrahi Beceri">
+  <title>{sekmeAdi}</title>
+  <link rel="manifest" href={yol('manifest.webmanifest')}>
+  <link rel="icon" href={yol('simge/simge.svg')} type="image/svg+xml">
+  <link rel="icon" href={yol('simge/simge-192.png')} type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href={yol('simge/apple-touch-icon.png')}>
+</head>
+<body>
+  <header class="ust">
+    {ust && <a class="geri" href={ust} aria-label="Geri">‹</a>}
+    <a class="ust-ad" href={yol()}>{baslik}</a>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <script>
+    // Çevrimdışı kullanım için service worker (kaynak: src/pages/sw.js.ts)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register(import.meta.env.BASE_URL + 'sw.js', { scope: import.meta.env.BASE_URL })
+          .catch((e) => console.warn('Service worker kaydedilemedi:', e));
+      });
+    }
+  </script>
+</body>
+</html>

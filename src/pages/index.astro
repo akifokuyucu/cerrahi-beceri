@@ -1,0 +1,18 @@
+---
+import Duzen from '../layouts/Duzen.astro';
+import { BOLUMLER } from '../data/bolumler';
+import { yol } from '../lib/yol';
+---
+<Duzen baslik="Cerrahi Beceri">
+  <p class="giris">Dikiş ve temel cerrahi beceriler. Bir bölüm seç.</p>
+  <nav class="bolumler">
+    {BOLUMLER.map((b) => (
+      <a class:list={['bolum', b.hazir ? 'hazir' : 'yakinda']} href={yol(b.id + '/')}>
+        <span class="ikon" aria-hidden="true">{b.ikon}</span>
+        <b>{b.ad}</b>
+        <small>{b.ozet}</small>
+        <span class="etiket">{b.hazir ? 'Aç' : 'Yakında'}</span>
+      </a>
+    ))}
+  </nav>
+</Duzen>

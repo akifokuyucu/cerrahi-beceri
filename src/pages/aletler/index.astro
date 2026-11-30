@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import veri from '../../data/aletler.json';
+import { yol } from '../../lib/yol';
+
+const konu = await getEntry('konular', 'aletler');
+const { Content } = konu ? await render(konu) : { Content: null };
+const aileSirasi = Object.keys(veri.aileler) as (keyof typeof veri.aileler)[];
+---
+<Duzen baslik="Aletler" ust={yol()}>
+  <p><a class="dugme ana genis" href={yol('aletler/kartlar/')}>🃏 Kartlar modu</a></p>
+  {aileSirasi.map((aile) => (
+    <section>
+      <h2 class="ara-baslik">{veri.aileler[aile]}</h2>
+      <ul class="liste">
+        {veri.aletler.filter((a) => a.aile === aile).map((a) => (
+          <li>
+            <a href={yol(`aletler/${a.id}/`)}><span>{a.tr}<br><small>{a.en}</small></span><small>›</small></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {Content && <div class="metin"><Content /></div>}
+</Duzen>

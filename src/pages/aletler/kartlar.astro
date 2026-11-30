@@ -1,0 +1,10 @@
+---
+import Duzen from '../../layouts/Duzen.astro';
+import AletKartlari from '../../components/AletKartlari.astro';
+import veri from '../../data/aletler.json';
+import { yol } from '../../lib/yol';
+---
+<Duzen baslik="Aletler: Kartlar" ust={yol('aletler/')}>
+  <AletKartlari aletler={veri.aletler} aileler={veri.aileler} />
+  <p class="not">Görseller şematik yer tutucudur. Servis ağzı adlar hastaneden hastaneye değişir.</p>
+</Duzen>

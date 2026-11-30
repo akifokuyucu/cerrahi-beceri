@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import BasitTekTekAnimasyon from '../../components/BasitTekTekAnimasyon.astro';
+import { yol } from '../../lib/yol';
+
+export async function getStaticPaths() {
+  const dikisler = await getCollection('dikisler');
+  return dikisler.map((d) => ({ params: { dikis: d.id }, props: { d: d.data, id: d.id } }));
+}
+const { d, id } = Astro.props;
+---
+<Duzen baslik={d.tr} ust={yol('dikis/')} aciklama={`${d.tr} (${d.en}): ${d.ne}`}>
+  <section class="teknik-bilgi">
+    <h2>{d.tr}</h2>
+    <p class="en">{d.en}</p>
+    <p><b>Ne zaman:</b> {d.ne}</p>
+    {d.dikkat && <p><b>Dikkat:</b> {d.dikkat}</p>}
+  </section>
+  {id === 'basit-tek-tek'
+    ? <BasitTekTekAnimasyon />
+    : <p class="yakinda-sayfa">Bu tekniğin animasyonu yakında eklenecek.</p>}
+</Duzen>
