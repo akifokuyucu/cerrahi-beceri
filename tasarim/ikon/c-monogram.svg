@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- (c) "CB" monogramı (Cerrahi Beceri) ve altında devamlı dikiş çizgisi. Harfler çizgiyle çizildi; yazı tipine bağlı değil. -->
+  <rect width="512" height="512" fill="#0f5c57"/>
+  <path d="M 246 186 A 86 86 0 1 0 246 326" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round"/>
+  <path d="M 292 160 V 352 M 292 160 H 334 A 44 44 0 0 1 334 248 H 292 M 292 248 H 342 A 52 52 0 0 1 342 352 H 292" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 150 404 H 380" fill="none" stroke="#9fe2d8" stroke-width="14" stroke-linecap="round" stroke-dasharray="26 26"/>
+</svg>

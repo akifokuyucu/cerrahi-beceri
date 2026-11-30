@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>İkon seçenekleri</title>
+<style>
+  body { margin: 0; padding: 24px; font: 15px/1.4 system-ui, sans-serif; background: #f4f7f6; color: #15201f; width: 760px; }
+  h1 { font-size: 20px; margin: 0 0 4px; } p { margin: 0 0 16px; color: #5b6b69; }
+  .satir { display: grid; grid-template-columns: 120px repeat(3, 1fr); align-items: center; gap: 12px; margin-bottom: 18px; }
+  .satir > b { font-size: 13px; color: #5b6b69; font-weight: 600; }
+  .hucre { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .buyuk { width: 150px; height: 150px; border-radius: 33px; }
+  .kucuk { width: 48px; height: 48px; border-radius: 11px; }
+  .mask { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+  .ad { font-weight: 650; }
+  .telefon { width: 330px; border-radius: 34px; padding: 26px 18px 30px; background: linear-gradient(160deg, #2b3a55, #11161f); }
+  .izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 6px; }
+  .uyg { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; font-size: 11px; text-align: center; }
+  .uyg img, .uyg i { width: 54px; height: 54px; border-radius: 50%; display: block; }
+  .uyg i { background: #ffffff33; }
+  .telefonlar { display: flex; gap: 16px; }
+  .telefon h2 { color: #fff; font-size: 13px; font-weight: 600; margin: 0 0 14px; text-align: center; }
+</style></head>
+<body>
+  <h1>Simge seçenekleri</h1>
+  <p>Üç seçenek: büyük boy, 48 px (sekme ve bildirim boyu) ve Android'in yuvarlak kırpması.</p>
+  <div class="satir"><b></b>
+    <div class="hucre ad">(a) Portegü ve iğne</div><div class="hucre ad">(b) Kesi üstünde dikiş</div><div class="hucre ad">(c) CB monogramı</div></div>
+  <div class="satir"><b>Büyük</b>
+    <div class="hucre"><img class="buyuk" src="onizleme/a-portegu.png"></div>
+    <div class="hucre"><img class="buyuk" src="onizleme/b-dikis.png"></div>
+    <div class="hucre"><img class="buyuk" src="onizleme/c-monogram.png"></div></div>
+  <div class="satir"><b>48 px</b>
+    <div class="hucre"><img class="kucuk" src="onizleme/a-portegu.png"></div>
+    <div class="hucre"><img class="kucuk" src="onizleme/b-dikis.png"></div>
+    <div class="hucre"><img class="kucuk" src="onizleme/c-monogram.png"></div></div>
+  <div class="satir"><b>Android yuvarlak kırpma</b>
+    <div class="hucre"><img class="mask" src="onizleme/a-portegu.png"></div>
+    <div class="hucre"><img class="mask" src="onizleme/b-dikis.png"></div>
+    <div class="hucre"><img class="mask" src="onizleme/c-monogram.png"></div></div>
+  <div class="telefonlar">
+    <div class="telefon"><h2>Ana ekran benzetimi</h2><div class="izgara">
+      <div class="uyg"><i></i>Saat</div><div class="uyg"><i></i>Takvim</div><div class="uyg"><i></i>Fotoğraflar</div><div class="uyg"><i></i>Ayarlar</div>
+      <div class="uyg"><img src="onizleme/a-portegu.png">Cerrahi Beceri</div><div class="uyg"><i></i>Haritalar</div><div class="uyg"><img src="onizleme/b-dikis.png">Cerrahi Beceri</div><div class="uyg"><i></i>Notlar</div>
+      <div class="uyg"><i></i>Hava</div><div class="uyg"><img src="onizleme/c-monogram.png">Cerrahi Beceri</div><div class="uyg"><i></i>Müzik</div><div class="uyg"><i></i>Kamera</div>
+    </div></div>
+    <div class="telefon" style="background:linear-gradient(160deg,#e9e4da,#c9d6d3)"><h2 style="color:#15201f">Açık duvar kâğıdı</h2><div class="izgara">
+      <div class="uyg" style="color:#15201f"><img src="onizleme/a-portegu.png">(a)</div><div class="uyg" style="color:#15201f"><img src="onizleme/b-dikis.png">(b)</div><div class="uyg" style="color:#15201f"><img src="onizleme/c-monogram.png">(c)</div><div class="uyg"><i style="background:#0000001a"></i></div>
+    </div></div>
+  </div>
+</body></html>

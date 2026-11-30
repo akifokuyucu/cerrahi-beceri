@@ -3,11 +3,11 @@
 Dikiş ve temel cerrahi beceriler için telefondan açılan, ana ekrana eklenebilen, çevrimdışı çalışan çok sayfalı statik site (PWA). Astro 7 ile derlenir, framework entegrasyonu yok: sayfalar `.astro`, etkileşim bileşen içindeki `<script>`. Sunucu, giriş, veritabanı yok; ilerleme telefonun kendi hafızasında (localStorage) durur.
 
 ## Yapı
-- `src/pages/`: `/` ana sayfa, `/aletler/` liste, `/aletler/kartlar/`, `/aletler/<id>/`, `/dikis/`, `/dikis/<id>/`, henüz dolmayan bölümler `[bolum].astro` ("yakında"). `sw.js.ts` service worker'ı derlemede üretir (sayfa listesi otomatik).
+- `src/pages/`: `/` ana sayfa, `/aletler/` liste, `/aletler/kartlar/`, `/aletler/<id>/`, `/dikis/`, `/dikis/<id>/`, diğer bölümler `[bolum]/index.astro` ve `[bolum]/[sayfa].astro` (içerik koleksiyonundan; sayfası yoksa "yakında"). `sw.js.ts` service worker'ı derlemede üretir (sayfa listesi otomatik).
 - `src/data/`: `aletler.json`, `dikisler.json` (tablo verisi), `bolumler.ts` (ana sayfa kartları).
 - `src/content/konular/`: konu metinleri (Markdown); şema `src/content.config.ts`.
-- `src/components/`: `AletKartlari`, `AletCizimi`, `BasitTekTekAnimasyon` (çizim mantığı `src/lib/basit-tek-tek.ts`).
-- `public/`: `manifest.webmanifest`, `simge/` (PNG'ler `npm run simge` ile üretilir).
+- `src/components/`: `AletKartlari`, `AletCizimi`, `Animasyon` (tek oynatıcı; çizimler `src/lib/animasyon/<kimlik>.ts`, adım yazıları `src/data/animasyonlar.ts`), `IcerikGovdesi` (Markdown içinde `::animasyon <kimlik>::`).
+- `public/`: `manifest.webmanifest`, `simge/` (`npm run simge -- <seçenek>` ile `tasarim/ikon/<seçenek>.svg`'den üretilir; seçili olan `public/simge/SECILI.txt`).
 - İç bağlantılar hep `yol()` ile (`src/lib/yol.ts`); site alt klasörde yayınlanınca bozulmasın.
 - Komutlar: `npm run build` (çıktı `dist/`), önizleme `.claude/launch.json` (`astro preview`, port 8781).
 - Yayın: `.github/workflows/yayin.yml` (GitHub Pages, `main` dalı; adres depo adından çıkar).

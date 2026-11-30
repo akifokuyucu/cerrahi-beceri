@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "simge": "python araclar/simge_uret.py"
+    "simge": "node araclar/simge-uret.mjs",
+    "ikon-onizleme": "node araclar/ikon-onizleme.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"

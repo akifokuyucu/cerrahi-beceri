@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- (b) Cilt kesisi üstünde tek dikiş. -->
+  <rect width="512" height="512" fill="#0f5c57"/>
+  <rect x="106" y="106" width="300" height="300" rx="72" fill="#f2c3a7"/>
+  <path d="M 256 150 Q 270 256 256 362 Q 242 256 256 150 Z" fill="#b8323a"/>
+  <path d="M 176 262 C 196 210, 316 210, 336 262" fill="none" stroke="#173a9e" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="176" cy="262" r="15" fill="#173a9e"/>
+  <circle cx="336" cy="262" r="15" fill="#173a9e"/>
+</svg>
