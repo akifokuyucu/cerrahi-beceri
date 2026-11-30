@@ -1,0 +1,43 @@
+---
+// aletler/ ve dikis/ dışındaki bölümlerin ana sayfası: giriş metni + sayfa listesi; sayfası yoksa "yakında".
+import { getCollection } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
+import { BOLUMLER } from '../../data/bolumler';
+import { yol } from '../../lib/yol';
+
+export async function getStaticPaths() {
+  const konular = await getCollection('konular');
+  return BOLUMLER.filter((b) => b.id !== 'aletler' && b.id !== 'dikis').map((b) => {
+    const bunlar = konular.filter((k) => k.id.startsWith(b.id + '/'));
+    return {
+      params: { bolum: b.id },
+      props: {
+        b,
+        giris: bunlar.find((k) => k.id === `${b.id}/giris`),
+        sayfalar: bunlar.filter((k) => k.id !== `${b.id}/giris`).sort((x, y) => x.data.sira - y.data.sira),
+      },
+    };
+  });
+}
+const { b, giris, sayfalar } = Astro.props;
+---
+<Duzen baslik={b.ad} ust={yol()} taslak={!!giris?.data.taslak} kaynaklar={giris?.data.kaynaklar}>
+  {sayfalar.length === 0 ? (
+    <div class="yakinda-sayfa">
+      <div class="ikon" aria-hidden="true">{b.ikon}</div>
+      <h2>{b.ad}</h2>
+      <p>Bu bölüm yakında eklenecek.</p>
+      <p><a class="dugme ana" href={yol()}>Ana sayfa</a></p>
+    </div>
+  ) : (
+    <>
+      {giris?.rendered?.html && <IcerikGovdesi html={giris.rendered.html} />}
+      <ul class="liste">
+        {sayfalar.map((s) => (
+          <li><a href={yol(s.id + '/')}><span>{s.data.baslik}{s.data.ozet && <><br /><small>{s.data.ozet}</small></>}</span><small>›</small></a></li>
+        ))}
+      </ul>
+    </>
+  )}
+</Duzen>

@@ -3,6 +3,7 @@ import Duzen from '../../layouts/Duzen.astro';
 import AletCizimi from '../../components/AletCizimi.astro';
 import veri from '../../data/aletler.json';
 import { yol } from '../../lib/yol';
+import { KAYNAK_GRUPLARI } from '../../data/kaynaklar';
 
 export function getStaticPaths() {
   return veri.aletler.map((a) => ({ params: { alet: a.id }, props: { a } }));
@@ -10,7 +11,7 @@ export function getStaticPaths() {
 const { a } = Astro.props;
 const aile = veri.aileler[a.aile as keyof typeof veri.aileler] ?? a.aile;
 ---
-<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={`${a.tr} (${a.en}): ${a.kullanim}`}>
+<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={`${a.tr} (${a.en}): ${a.kullanim}`} taslak kaynaklar={KAYNAK_GRUPLARI.aletler}>
   <article class="alet-sayfa">
     <div class="cizim-kutu"><AletCizimi tur={a.cizim} /></div>
     <h2>{a.tr}</h2>

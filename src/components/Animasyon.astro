@@ -1,0 +1,52 @@
+---
+// Ortak animasyon bileşeni: görünümler (SVG), adım yazısı, oynatıcı düğmeleri.
+// Çizim: src/lib/animasyon/<id>.ts, adım yazıları ve görünümler: src/data/animasyonlar.ts
+import { ANIMASYONLAR } from '../data/animasyonlar';
+
+interface Props { id: string; liste?: boolean }
+const { id, liste = false } = Astro.props;
+const a = ANIMASYONLAR[id];
+if (!a) throw new Error(`Animasyon bulunamadı: ${id}`);
+---
+<div class="animasyon" data-animasyon={id} data-adimlar={JSON.stringify(a.adimlar)}>
+  <p class="animasyon-baslik">▶ {a.baslik}</p>
+  <div class:list={['gorunumler', { tek: a.gorunumler.length === 1 }]}>
+    {a.gorunumler.map((g) => (
+      <figure class="gorunum">
+        <svg viewBox={g.viewBox ?? '0 0 320 190'} data-gorunum role="img" aria-label={g.etiket}></svg>
+        <figcaption>{g.etiket}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="adim-yazi" data-adim-yazi aria-live="polite">{a.adimlar[0]}</p>
+  <div class="ilerleme-cubugu" aria-hidden="true"><span data-cubuk></span></div>
+  <div class="dugmeler">
+    <button class="dugme" type="button" data-geri aria-label="Bir adım geri">⏮</button>
+    <button class="dugme ana" type="button" data-oynat aria-label="Oynat">▶ Oynat</button>
+    <button class="dugme" type="button" data-ileri aria-label="Bir adım ileri">⏭</button>
+    <button class="dugme" type="button" data-hiz aria-label="Hızı değiştir">Hız 1×</button>
+    <button class="dugme" type="button" data-bas aria-label="Baştan">↺</button>
+  </div>
+  {liste && (
+    <ol class="adim-listesi">
+      {a.adimlar.slice(1).map((m, i) => <li data-adim-no={i + 1}><button type="button" data-adima={i + 1}>{m.replace(/^\d+\.\s*/, '')}</button></li>)}
+    </ol>
+  )}
+  <p class="not">Animasyon şematiktir: "ne oluyor"u gösterir, el hareketinin yerini tutmaz.{a.taslak && ' Adım yazıları taslaktır.'}</p>
+</div>
+
+<script>
+  import { KAYIT } from '../lib/animasyon/kayit';
+  import { oynatici } from '../lib/animasyon/oynatici';
+  document.querySelectorAll<HTMLElement>('[data-animasyon]').forEach((kok) => {
+    const kur = (KAYIT as Record<string, any>)[kok.dataset.animasyon!];
+    if (!kur) return;
+    const svgler = [...kok.querySelectorAll('[data-gorunum]')];
+    const adimlar: string[] = JSON.parse(kok.dataset.adimlar!);
+    const baglam: { adimaGit: (n: number) => void } = { adimaGit: () => {} };
+    const ciz = kur(svgler, baglam);
+    const o = oynatici(kok, adimlar, ciz);
+    baglam.adimaGit = o.adimaGit;
+    kok.querySelectorAll<HTMLElement>('[data-adima]').forEach((d) => d.addEventListener('click', () => o.adimaGit(Number(d.dataset.adima))));
+  });
+</script>

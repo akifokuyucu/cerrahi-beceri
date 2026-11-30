@@ -2,16 +2,21 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Konu metinleri: kaynak öğrenme planından olduğu gibi taşınan Markdown.
+// Konu metinleri: src/content/konular/<bölüm>/<sayfa>.md → /<bölüm>/<sayfa>/
+// "giris.md" bölümün ana sayfasındaki giriş metnidir, ayrı sayfa olmaz.
+// Metinde tek başına bir satır "::animasyon <kimlik>::" o yere animasyon koyar.
 const konular = defineCollection({
   loader: glob({ base: './src/content/konular', pattern: '**/*.md' }),
   schema: z.object({
     baslik: z.string(),
-    kaynak: z.string(), // kaynak dosyadaki bölüm başlığı
+    ozet: z.string().optional(),
+    sira: z.number().default(100),
+    kaynaklar: z.array(z.string()).default([]), // src/data/kaynaklar.ts kimlikleri
+    taslak: z.boolean().default(true),          // metin hekim onayı bekliyor mu
   }),
 });
 
-// Dikiş teknikleri tablosu (kaynak: Faz 3). Her teknik kendi sayfasında: /dikis/<id>/
+// Dikiş teknikleri tablosu. Her teknik kendi sayfasında: /dikis/<id>/
 const dikisler = defineCollection({
   loader: file('src/data/dikisler.json'),
   schema: z.object({
@@ -19,7 +24,7 @@ const dikisler = defineCollection({
     en: z.string(),
     ne: z.string(),
     dikkat: z.string(),
-    animasyon: z.boolean().default(false),
+    animasyon: z.string().optional(), // src/data/animasyonlar.ts kimliği
   }),
 });
 

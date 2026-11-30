@@ -1,13 +1,13 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
 import Duzen from '../../layouts/Duzen.astro';
 import { yol } from '../../lib/yol';
 
 const dikisler = await getCollection('dikisler');
-const konu = await getEntry('konular', 'dikis');
-const { Content } = konu ? await render(konu) : { Content: null };
+const konu = await getEntry('konular', 'dikis/giris');
 ---
-<Duzen baslik="Dikiş teknikleri" ust={yol()}>
+<Duzen baslik="Dikiş teknikleri" ust={yol()} taslak={konu?.data.taslak} kaynaklar={konu?.data.kaynaklar}>
   <ul class="liste">
     {dikisler.map((d) => (
       <li class:list={[{ secili: d.data.animasyon }]}>
@@ -15,5 +15,5 @@ const { Content } = konu ? await render(konu) : { Content: null };
       </li>
     ))}
   </ul>
-  {Content && <div class="metin"><Content /></div>}
+  {konu?.rendered?.html && <IcerikGovdesi html={konu.rendered.html} />}
 </Duzen>

@@ -1,0 +1,15 @@
+---
+// Markdown'dan üretilmiş HTML'yi basar; "::animasyon <kimlik>::" satırlarının yerine animasyon koyar,
+// tabloları telefonda yana kaydırılabilir kutuya alır.
+import Animasyon from './Animasyon.astro';
+
+interface Props { html: string }
+const parcalar = Astro.props.html
+  .replace(/<table>/g, '<div class="tablo-kutu"><table>')
+  .replace(/<\/table>/g, '</table></div>')
+  .split(/<p>::animasyon ([a-z0-9-]+)::<\/p>/);
+// split: çift sıradakiler HTML, tek sıradakiler animasyon kimliği
+---
+<div class="metin">
+  {parcalar.map((p, i) => (i % 2 === 0 ? <Fragment set:html={p} /> : <Animasyon id={p} />))}
+</div>

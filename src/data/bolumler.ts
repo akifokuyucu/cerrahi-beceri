@@ -9,5 +9,5 @@ export const BOLUMLER: Bolum[] = [
   { id: 'bakim', ad: 'Yara bakımı ve pansuman', ikon: '🧴', ozet: 'İyileşme, TIME, dikiş alma' },
   { id: 'akg', ad: 'Arter kan gazı', ikon: '🩸', ozet: 'Alma ve yorum' },
   { id: 'videolar', ad: 'Videolar', ikon: '▶️', ozet: 'Doğrulanmış bağlantılar' },
-  { id: 'ilerleme', ad: 'İlerleme', ikon: '✅', ozet: 'Çıkış ölçütleri' },
+  { id: 'ilerleme', ad: 'İlerleme', ikon: '✅', ozet: 'Öğrenilenleri işaretle' },
 ];

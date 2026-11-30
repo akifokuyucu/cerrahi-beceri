@@ -1,5 +1,5 @@
 [
-  { "id": "basit-tek-tek", "tr": "Basit tek tek", "en": "Simple interrupted", "ne": "En sık cilt kapaması, \"iş beygiri\"", "dikkat": "Giriş-çıkış simetrik, kenar biraz dışa dönük (eversiyon)", "animasyon": true },
+  { "id": "basit-tek-tek", "tr": "Basit tek tek", "en": "Simple interrupted", "ne": "En sık cilt kapaması, \"iş beygiri\"", "dikkat": "Giriş-çıkış simetrik, kenar biraz dışa dönük (eversiyon)", "animasyon": "basit-tek-tek" },
   { "id": "basit-devamli", "tr": "Basit devamlı (kesintisiz)", "en": "Simple running / continuous", "ne": "Uzun, düz, gerginliksiz yara", "dikkat": "Hızlı; bir yer kopsa hepsi açılır" },
   { "id": "kilitli-devamli", "tr": "Kilitli devamlı (feston)", "en": "Running locked / blanket", "ne": "Hemostaz gereken yer", "dikkat": "Doku beslenmesini bozabilir" },
   { "id": "dikey-matris", "tr": "Dikey matris (Donati)", "en": "Vertical mattress", "ne": "Kenar içe kıvrılıyorsa, gergin yara, eversiyon", "dikkat": "Sıkarsan iz bırakır (\"tren yolu\"); erken al" },

@@ -1,0 +1,22 @@
+---
+// İçerik sayfası: src/content/konular/<bölüm>/<sayfa>.md
+import { getCollection } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
+import { yol } from '../../lib/yol';
+
+export async function getStaticPaths() {
+  const konular = await getCollection('konular');
+  return konular
+    .filter((k) => !k.id.endsWith('/giris') && !k.id.startsWith('aletler/') && !k.id.startsWith('dikis/'))
+    .map((k) => {
+      const [bolum, sayfa] = k.id.split('/');
+      return { params: { bolum, sayfa }, props: { k, bolum } };
+    });
+}
+const { k, bolum } = Astro.props;
+---
+<Duzen baslik={k.data.baslik} ust={yol(bolum + '/')} taslak={k.data.taslak} kaynaklar={k.data.kaynaklar} aciklama={k.data.ozet}>
+  <h1 class="sayfa-baslik">{k.data.baslik}</h1>
+  {k.rendered?.html && <IcerikGovdesi html={k.rendered.html} />}
+</Duzen>

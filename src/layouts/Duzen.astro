@@ -1,13 +1,18 @@
 ---
 import '../styles/genel.css';
 import { yol } from '../lib/yol';
+import { TASLAK_ETIKETI, UYARI } from '../data/ayarlar';
+import { KAYNAKLAR } from '../data/kaynaklar';
 
 interface Props {
-  baslik: string;      // üst çubukta görünen ad
-  ust?: string;        // geri düğmesinin gideceği sayfa (yoksa geri düğmesi yok)
+  baslik: string;       // üst çubukta görünen ad
+  ust?: string;         // geri düğmesinin gideceği sayfa (yoksa geri düğmesi yok)
   aciklama?: string;
+  taslak?: boolean;     // içerik sayfası taslak mı ("taslak, hekim onayı bekliyor" etiketi)
+  kaynaklar?: string[]; // src/data/kaynaklar.ts kimlikleri
 }
-const { baslik, ust, aciklama = 'Dikiş ve temel cerrahi beceriler: aletler, düğüm, dikiş teknikleri, yara bakımı.' } = Astro.props;
+const { baslik, ust, aciklama = 'Dikiş ve temel cerrahi beceriler: aletler, düğüm, dikiş teknikleri, yara bakımı.', taslak = false, kaynaklar = [] } = Astro.props;
+const kaynakListesi = kaynaklar.map((k) => KAYNAKLAR[k]).filter(Boolean);
 const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Beceri`;
 ---
 <!doctype html>
@@ -35,8 +40,20 @@ const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Be
     <a class="ust-ad" href={yol()}>{baslik}</a>
   </header>
   <main>
+    {taslak && TASLAK_ETIKETI && <p class="taslak-etiketi">Taslak, hekim onayı bekliyor</p>}
     <slot />
   </main>
+  <footer class="alt">
+    <p class="uyari">{UYARI}</p>
+    {kaynakListesi.length > 0 && (
+      <details class="kaynaklar">
+        <summary>Kaynaklar ({kaynakListesi.length})</summary>
+        <ul>
+          {kaynakListesi.map((k) => <li>{k.url ? <a href={k.url} rel="noopener" target="_blank">{k.ad}</a> : k.ad}</li>)}
+        </ul>
+      </details>
+    )}
+  </footer>
   <script>
     // Çevrimdışı kullanım için service worker (kaynak: src/pages/sw.js.ts)
     if ('serviceWorker' in navigator) {

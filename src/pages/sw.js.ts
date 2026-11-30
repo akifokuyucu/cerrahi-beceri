@@ -10,12 +10,15 @@ import { BOLUMLER } from '../data/bolumler';
 export const GET: APIRoute = async () => {
   const B = import.meta.env.BASE_URL;
   const dikisler = await getCollection('dikisler');
+  const konular = (await getCollection('konular'))
+    .filter((k) => !k.id.endsWith('/giris') && !k.id.startsWith('aletler/') && !k.id.startsWith('dikis/'));
   const sayfalar = [
     '',
     ...BOLUMLER.map((b) => `${b.id}/`),
     'aletler/kartlar/',
     ...aletVerisi.aletler.map((a) => `aletler/${a.id}/`),
     ...dikisler.map((d) => `dikis/${d.id}/`),
+    ...konular.map((k) => `${k.id}/`),
   ];
   const dosyalar = [
     'manifest.webmanifest',
