@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Duzen from '../../layouts/Duzen.astro';
+import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
+import { yol } from '../../lib/yol';
+
+const k = await getEntry('konular', 'aletler/steril-alan');
+if (!k) throw new Error('steril-alan.md bulunamadı');
+---
+<Duzen baslik={k.data.baslik} ust={yol('aletler/')} taslak={k.data.taslak} kaynaklar={k.data.kaynaklar} aciklama={k.data.ozet}>
+  <h1 class="sayfa-baslik">{k.data.baslik}</h1>
+  {k.rendered?.html && <IcerikGovdesi html={k.rendered.html} />}
+</Duzen>

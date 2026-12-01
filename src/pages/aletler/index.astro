@@ -10,14 +10,18 @@ const konu = await getEntry('konular', 'aletler/giris');
 const aileSirasi = Object.keys(veri.aileler) as (keyof typeof veri.aileler)[];
 ---
 <Duzen baslik="Aletler" ust={yol()} taslak={konu?.data.taslak} kaynaklar={konu?.data.kaynaklar}>
+  <ul class="liste">
+    <li><a href={yol('aletler/steril-alan/')}><span>Steril alan<br><small>El yıkama, önlük ve eldiven, antisepsi, örtüleme, alet sayımı</small></span><small>›</small></a></li>
+  </ul>
   <p><a class="dugme ana genis" href={yol('aletler/kartlar/')}><Ikon ad="kart" boyut={20} /> Kartlar modu</a></p>
   {aileSirasi.map((aile) => (
     <section>
       <h2 class="ara-baslik">{veri.aileler[aile]}</h2>
+      {(veri.aileNotlari as Record<string, string>)[aile] && <p class="aile-notu">{(veri.aileNotlari as Record<string, string>)[aile]}</p>}
       <ul class="liste">
         {veri.aletler.filter((a) => a.aile === aile).map((a) => (
           <li>
-            <a href={yol(`aletler/${a.id}/`)}><span>{a.tr}<br><small>{a.en}</small></span><small>›</small></a>
+            <a href={yol(`aletler/${a.id}/`)}><span>{a.tr}{a.en && <><br /><small>{a.en}</small></>}</span><small>›</small></a>
           </li>
         ))}
       </ul>

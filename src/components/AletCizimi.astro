@@ -38,4 +38,26 @@ const { tur } = Astro.props;
       <path d="M28 30 h24 M248 90 h24" class="metal-cizgi" />
     </g>
   )}
+  {tur === 'aspirator' && (
+    <g>
+      <path d="M20 60 L200 60 Q250 60 268 84" class="metal-cizgi" />
+      <rect x="20" y="52" width="110" height="16" rx="7" class="metal" />
+      <circle cx="270" cy="87" r="5" class="metal" />
+    </g>
+  )}
+  {tur === 'koter' && (
+    <g>
+      <rect x="30" y="50" width="170" height="22" rx="11" class="metal" />
+      <path d="M200 61 L272 61" class="metal-cizgi" />
+      <rect x="80" y="44" width="16" height="8" rx="2" class="metal" /><rect x="110" y="44" width="16" height="8" rx="2" class="metal" />
+      <path d="M30 61 Q12 61 10 90" class="metal-ince" />
+    </g>
+  )}
+  {tur === 'stapler' && (
+    <g>
+      <path d="M40 40 H220 L250 56 V70 H40 Z" class="metal" />
+      <path d="M70 70 L60 104 H110 L118 70" class="metal" />
+      <path d="M232 70 v10 M244 70 v10" class="metal-ince" />
+    </g>
+  )}
 </svg>

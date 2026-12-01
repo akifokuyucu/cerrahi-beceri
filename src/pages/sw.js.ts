@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
     '',
     ...BOLUMLER.map((b) => `${b.id}/`),
     'aletler/kartlar/',
+    'aletler/steril-alan/',
     ...aletVerisi.aletler.map((a) => `aletler/${a.id}/`),
     ...dikisler.map((d) => `dikis/${d.id}/`),
     ...konular.map((k) => `${k.id}/`),

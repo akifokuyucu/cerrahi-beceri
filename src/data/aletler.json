@@ -1,10 +1,16 @@
 {
-  "aciklama": "Faz A: kaynak öğrenme planındaki alet tablolarından 10 alet. Metin tablodan olduğu gibi taşındı; kaynakta olmayan alan boş bırakıldı.",
+  "aciklama": "Kaynak öğrenme planındaki alet tablolarından (0.2). Metin tablodan olduğu gibi taşındı; kaynakta olmayan alan boş bırakıldı.",
   "aileler": {
     "kesici": "Kesici aletler",
     "tutucu": "Tutan ve kavrayan aletler",
     "klemp": "Hemostatik klempler",
-    "ekartor": "Ekartörler"
+    "ekartor": "Ekartörler",
+    "diger": "Diğer"
+  },
+  "aileNotlari": {
+    "kesici": "Makas: Arapça mikass. Scissors: Latince cisoria (kesici).",
+    "klemp": "klemp: İngilizce clamp, Hollandaca klamp = kenet",
+    "ekartor": "ekartör: Fransızca écarteur = aralayan. Retractor: Latince retrahere = geri çekmek"
   },
   "aletler": [
     {
@@ -15,6 +21,26 @@
       "aile": "kesici",
       "kullanim": "Kesi",
       "koken": "Bistüri: Fransızca bistouri; İtalyan Pistoia kentinin bıçaklarına bağlanır. Neşter: Farsça nişter. Scalpel: Latince scalpellum (scalpere = oymak)",
+      "cizim": "bisturi"
+    },
+    {
+      "id": "bisturi-sapi",
+      "tr": "Bistüri sapı (3, 4 no)",
+      "takma": "",
+      "en": "Bard-Parker handle",
+      "aile": "kesici",
+      "kullanim": "Uç takılır",
+      "koken": "Charles Bard ve Morgan Parker, ABD (1910'lar), değiştirilebilir uç",
+      "cizim": "bisturi"
+    },
+    {
+      "id": "bisturi-ucu",
+      "tr": "Bistüri ucu 10, 11, 15, 20–23",
+      "takma": "",
+      "en": "Blade no. 10/11/15",
+      "aile": "kesici",
+      "kullanim": "10: cilt kesisi; 11: sivri, apse/delik; 15: küçük, ince iş",
+      "koken": "",
       "cizim": "bisturi"
     },
     {
@@ -38,6 +64,36 @@
       "cizim": "makas"
     },
     {
+      "id": "iplik-makasi",
+      "tr": "İplik (dikiş) makası",
+      "takma": "",
+      "en": "Suture scissors",
+      "aile": "kesici",
+      "kullanim": "İplik kesmek",
+      "koken": "",
+      "cizim": "makas"
+    },
+    {
+      "id": "dikis-alma-makasi",
+      "tr": "Dikiş alma makası",
+      "takma": "",
+      "en": "Stitch / suture removal scissors",
+      "aile": "kesici",
+      "kullanim": "Ucunda kanca var",
+      "koken": "",
+      "cizim": "makas"
+    },
+    {
+      "id": "portegu",
+      "tr": "Portegü",
+      "takma": "",
+      "en": "Needle holder / needle driver",
+      "aile": "tutucu",
+      "kullanim": "İğneyi tutmak",
+      "koken": "Fransızca porte-aiguille = iğne taşıyıcı",
+      "cizim": "portegu"
+    },
+    {
       "id": "mayo-hegar",
       "tr": "Mayo-Hegar portegü",
       "takma": "",
@@ -46,6 +102,26 @@
       "kullanim": "Standart",
       "koken": "Alfred Hegar, Alman jinekolog",
       "cizim": "portegu"
+    },
+    {
+      "id": "penset",
+      "tr": "Penset (anatomik = dişsiz)",
+      "takma": "",
+      "en": "Non-toothed / dressing forceps",
+      "aile": "tutucu",
+      "kullanim": "Damar, bağırsak",
+      "koken": "Penset: Fransızca pincette (küçük kıskaç). Forceps: Latince, demirci maşası",
+      "cizim": "penset"
+    },
+    {
+      "id": "cerrahi-penset",
+      "tr": "Cerrahi penset (dişli, \"fare dişli\")",
+      "takma": "",
+      "en": "Toothed / rat-tooth forceps",
+      "aile": "tutucu",
+      "kullanim": "Cilt, fasya",
+      "koken": "Dişli uç dokuyu ezmeden tutar",
+      "cizim": "penset"
     },
     {
       "id": "adson",
@@ -58,6 +134,16 @@
       "cizim": "penset"
     },
     {
+      "id": "debakey-penseti",
+      "tr": "DeBakey penseti",
+      "takma": "",
+      "en": "DeBakey forceps",
+      "aile": "tutucu",
+      "kullanim": "Atravmatik, damar ve bağırsak",
+      "koken": "Michael E. DeBakey, damar cerrahı",
+      "cizim": "penset"
+    },
+    {
       "id": "allis",
       "tr": "Allis klempi",
       "takma": "",
@@ -65,6 +151,36 @@
       "aile": "tutucu",
       "kullanim": "Doku tutma (biraz travmatik)",
       "koken": "Oscar H. Allis, Philadelphia cerrahı",
+      "cizim": "klemp"
+    },
+    {
+      "id": "babcock-klempi",
+      "tr": "Babcock klempi",
+      "takma": "",
+      "en": "Babcock clamp",
+      "aile": "tutucu",
+      "kullanim": "Bağırsak, tüp (atravmatik, halka uçlu)",
+      "koken": "William W. Babcock, Philadelphia cerrahı",
+      "cizim": "klemp"
+    },
+    {
+      "id": "tampon-pensi",
+      "tr": "Tampon pensi",
+      "takma": "",
+      "en": "Sponge holder / Foerster forceps",
+      "aile": "tutucu",
+      "kullanim": "Gazlıkla silme, cilt boyama",
+      "koken": "",
+      "cizim": "klemp"
+    },
+    {
+      "id": "kompres-klempi",
+      "tr": "Kompres (çamaşır) klempi",
+      "takma": "",
+      "en": "Towel clip / Backhaus clamp",
+      "aile": "tutucu",
+      "kullanim": "Örtüyü tutturmak",
+      "koken": "Backhaus",
       "cizim": "klemp"
     },
     {
@@ -88,6 +204,26 @@
       "cizim": "klemp"
     },
     {
+      "id": "crile-klempi",
+      "tr": "Crile klempi",
+      "takma": "",
+      "en": "Crile clamp",
+      "aile": "klemp",
+      "kullanim": "Kelly benzeri, dişler boydan boya",
+      "koken": "George W. Crile, Cleveland Clinic kurucusu",
+      "cizim": "klemp"
+    },
+    {
+      "id": "pean-klempi",
+      "tr": "Péan klempi",
+      "takma": "pean",
+      "en": "Péan clamp",
+      "aile": "klemp",
+      "kullanim": "Büyük, düz ya da eğri",
+      "koken": "Jules-Émile Péan, Paris",
+      "cizim": "klemp"
+    },
+    {
       "id": "kocher",
       "tr": "Kocher",
       "takma": "koher",
@@ -95,6 +231,26 @@
       "aile": "klemp",
       "kullanim": "Ucunda diş var, fasya tutar",
       "koken": "Emil Theodor Kocher, Bern; 1909 Nobel (tiroid çalışmaları)",
+      "cizim": "klemp"
+    },
+    {
+      "id": "dik-acili-klemp",
+      "tr": "Dik açılı klemp",
+      "takma": "",
+      "en": "Right-angle / Mixter clamp",
+      "aile": "klemp",
+      "kullanim": "Damarın arkasından dolanmak",
+      "koken": "Samuel J. Mixter",
+      "cizim": "klemp"
+    },
+    {
+      "id": "satinsky-klempi",
+      "tr": "Satinsky klempi",
+      "takma": "",
+      "en": "Satinsky clamp",
+      "aile": "klemp",
+      "kullanim": "Damarı yan klempe almak",
+      "koken": "Victor P. Satinsky",
       "cizim": "klemp"
     },
     {
@@ -106,6 +262,116 @@
       "kullanim": "Yüzeyel, iki uçlu",
       "koken": "Louis H. Farabeuf, Paris anatomisti",
       "cizim": "ekartor"
+    },
+    {
+      "id": "langenbeck-ekartoru",
+      "tr": "Langenbeck ekartörü",
+      "takma": "",
+      "en": "Langenbeck retractor",
+      "aile": "ekartor",
+      "kullanim": "Yüzeyel-orta",
+      "koken": "Bernhard von Langenbeck, Berlin",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "tirmik-ekartor",
+      "tr": "Tırmık (Volkmann) ekartör",
+      "takma": "",
+      "en": "Rake retractor",
+      "aile": "ekartor",
+      "kullanim": "Cilt-ciltaltı",
+      "koken": "Richard von Volkmann",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "deaver-ekartoru",
+      "tr": "Deaver ekartörü",
+      "takma": "",
+      "en": "Deaver retractor",
+      "aile": "ekartor",
+      "kullanim": "Derin karın, \"soru işareti\"",
+      "koken": "John B. Deaver, Philadelphia",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "richardson-ekartoru",
+      "tr": "Richardson ekartörü",
+      "takma": "",
+      "en": "Richardson retractor",
+      "aile": "ekartor",
+      "kullanim": "Karın duvarı",
+      "koken": "",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "balfour-ekartoru",
+      "tr": "Balfour ekartörü",
+      "takma": "",
+      "en": "Balfour retractor",
+      "aile": "ekartor",
+      "kullanim": "Kendinden tutuculu, laparotomi",
+      "koken": "Donald C. Balfour, Mayo",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "weitlaner-gelpi",
+      "tr": "Weitlaner / Gelpi",
+      "takma": "",
+      "en": "Weitlaner / Gelpi retractor",
+      "aile": "ekartor",
+      "kullanim": "Kendinden tutuculu, küçük alan",
+      "koken": "",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "malleable-spatul",
+      "tr": "Malleable (bükülebilir) spatül",
+      "takma": "",
+      "en": "Malleable retractor",
+      "aile": "ekartor",
+      "kullanim": "Bağırsağı korumak",
+      "koken": "",
+      "cizim": "ekartor"
+    },
+    {
+      "id": "yankauer",
+      "tr": "Yankauer aspiratör",
+      "takma": "",
+      "en": "",
+      "aile": "diger",
+      "kullanim": "",
+      "koken": "Sidney Yankauer, KBB uzmanı",
+      "cizim": "aspirator"
+    },
+    {
+      "id": "poole",
+      "tr": "Poole aspiratör",
+      "takma": "",
+      "en": "",
+      "aile": "diger",
+      "kullanim": "",
+      "koken": "",
+      "cizim": "aspirator"
+    },
+    {
+      "id": "koter",
+      "tr": "Koter",
+      "takma": "",
+      "en": "Cautery",
+      "aile": "diger",
+      "kullanim": "monopolar/bipolar",
+      "koken": "cautery: Yunanca kaustērion = yakan demir",
+      "cizim": "koter"
+    },
+    {
+      "id": "stapler",
+      "tr": "Stapler",
+      "takma": "",
+      "en": "",
+      "aile": "diger",
+      "kullanim": "deri, lineer, sirküler",
+      "koken": "",
+      "cizim": "stapler"
     }
   ]
 }

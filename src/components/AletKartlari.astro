@@ -18,12 +18,12 @@ const { aletler, aileler } = Astro.props;
         </span>
         <span class="yuz arka">
           <span class="kart-ad">{a.tr}</span>
-          <span class="en">{a.en}</span>
+          {a.en && <span class="en">{a.en}</span>}
           <span class="satirlar">
             {a.takma && <span class="satir"><span class="ad">Serviste</span>{a.takma}</span>}
             <span class="satir"><span class="ad">Aile</span>{aileler[a.aile] ?? a.aile}</span>
-            <span class="satir"><span class="ad">Ne için</span>{a.kullanim}</span>
-            <span class="satir"><span class="ad">Adın kökeni</span>{a.koken}</span>
+            {a.kullanim && <span class="satir"><span class="ad">Ne için</span>{a.kullanim}</span>}
+            {a.koken && <span class="satir"><span class="ad">Adın kökeni</span>{a.koken}</span>}
           </span>
         </span>
       </button>

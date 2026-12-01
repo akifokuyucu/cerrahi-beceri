@@ -11,16 +11,16 @@ export function getStaticPaths() {
 const { a } = Astro.props;
 const aile = veri.aileler[a.aile as keyof typeof veri.aileler] ?? a.aile;
 ---
-<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={`${a.tr} (${a.en}): ${a.kullanim}`} taslak kaynaklar={KAYNAK_GRUPLARI.aletler}>
+<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={[a.tr, a.en, a.kullanim].filter(Boolean).join(' · ')} taslak kaynaklar={KAYNAK_GRUPLARI.aletler}>
   <article class="alet-sayfa">
     <div class="cizim-kutu"><AletCizimi tur={a.cizim} /></div>
     <h2>{a.tr}</h2>
-    <p class="en">{a.en}</p>
+    {a.en && <p class="en">{a.en}</p>}
     <dl>
       {a.takma && <><dt>Serviste</dt><dd>{a.takma}</dd></>}
       <dt>Aile</dt><dd>{aile}</dd>
-      <dt>Ne için</dt><dd>{a.kullanim}</dd>
-      <dt>Adın kökeni</dt><dd>{a.koken}</dd>
+      {a.kullanim && <><dt>Ne için</dt><dd>{a.kullanim}</dd></>}
+      {a.koken && <><dt>Adın kökeni</dt><dd>{a.koken}</dd></>}
     </dl>
   </article>
   <p class="not">Görsel şematik yer tutucudur.</p>
