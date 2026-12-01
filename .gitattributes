@@ -1,0 +1,4 @@
+# Satır sonları her makinede LF (Windows düzenleyicileri CRLF yazmasın)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
