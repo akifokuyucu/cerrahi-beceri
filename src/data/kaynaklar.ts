@@ -23,6 +23,8 @@ export const KAYNAKLAR: Record<string, Kaynak> = {
   'nice-esmpb2': { ad: 'NICE, Chronic wounds: advanced wound dressings', url: 'https://www.nice.org.uk/advice/esmpb2' },
   'dikis-alma-1': { ad: 'Dikiş alma süreleri: Medical Algorithms', url: 'https://www.medicalalgorithms.com/timing-the-removal-of-sutures-in-various-body-sites' },
   'dikis-alma-2': { ad: "Dikiş alma süreleri: Children's Mercy", url: 'https://childrensmercy.org/health-care-providers/evidence-based-practice/cpgs-cpms-and-eras-pathways/animal-bites/suture-removal' },
+  'akg-mcmaster': { ad: 'Arter kan gazı: McMaster Textbook of Internal Medicine', url: 'https://empendium.com/mcmtextbook/chapter/B31.IV.24.5.3.3.' },
+  'akg-lsuhsc': { ad: 'Arter kan gazı: LSUHSC işlem el kitabı', url: 'https://www.medschool.lsuhsc.edu/medical_education/Undergraduate/csi/Procedure%20Manual/abg.html' },
   'pmc-eponim': { ad: 'Eponim aletler: PMC derlemesi', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5508296' },
   'wikipedia-aletler': { ad: 'Wikipedia, Instruments used in general surgery', url: 'https://en.wikipedia.org/wiki/Instruments_used_in_general_surgery' },
   'klimik': { ad: 'Türkçe alet adları: Klimik, cerrahi aletler sunumu', url: 'https://www.klimik.org.tr/wp-content/uploads/2026/06/Dilek-Zenciroglu-1-klimik-dz-cerrahi-aletlerpaketleme.pdf' },

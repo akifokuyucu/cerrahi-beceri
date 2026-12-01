@@ -12,12 +12,12 @@ export const ALT_GEZINME = [
 
 export const BOLUMLER: Bolum[] = [
   { id: 'aletler', ad: 'Aletler', ikon: 'makas', ozet: 'Türkçe, İngilizce, kökeni', hazir: true },
-  { id: 'dugum', ad: 'Düğüm', ikon: 'dugum', ozet: 'Kare, cerrah düğümü' },
+  { id: 'dugum', ad: 'Düğüm', ikon: 'dugum', ozet: 'Kare, cerrah düğümü', hazir: true },
   { id: 'materyal', ad: 'Dikiş materyali', ikon: 'makara', ozet: 'İplik, numara, iğne', hazir: true },
   { id: 'dikis', ad: 'Dikiş teknikleri', ikon: 'igne', ozet: 'Üstten ve kesit animasyon', hazir: true },
-  { id: 'yaklasim', ad: 'Yaraya yaklaşım', ikon: 'yaklasim', ozet: 'Değerlendirme → kapama' },
+  { id: 'yaklasim', ad: 'Yaraya yaklaşım', ikon: 'yaklasim', ozet: 'Değerlendirme → kapama', hazir: true },
   { id: 'bakim', ad: 'Yara bakımı ve pansuman', ikon: 'bandaj', ozet: 'Pansuman, tamponlama, dikiş alma', hazir: true },
-  { id: 'akg', ad: 'Arter kan gazı', ikon: 'damla', ozet: 'Alma ve yorum' },
+  { id: 'akg', ad: 'Arter kan gazı', ikon: 'damla', ozet: 'Alma ve yorum', hazir: true },
   { id: 'videolar', ad: 'Videolar', ikon: 'oynat', ozet: 'Doğrulanmış bağlantılar' },
   { id: 'ilerleme', ad: 'İlerleme', ikon: 'onay', ozet: 'Öğrenilenleri işaretle' },
 ];
