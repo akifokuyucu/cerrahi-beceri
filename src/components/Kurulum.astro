@@ -1,0 +1,50 @@
+---
+// "Uygulamayı yükle": Android/Chrome'da tarayıcının kurulum penceresi (beforeinstallprompt),
+// iPhone/iPad Safari'de "Paylaş → Ana Ekrana Ekle" yönergesi. Kuruluysa (standalone) hiçbiri görünmez.
+import Ikon from './Ikon.astro';
+---
+<div class="ios-kutu" data-ios-kutu hidden role="dialog" aria-label="Ana ekrana ekleme">
+  <button class="kapat" type="button" data-ios-kapat aria-label="Kapat"><Ikon ad="kapat" boyut={18} /></button>
+  <p><b>Ana ekrana ekle</b></p>
+  <p>Safari'de alttaki <span class="paylas-isareti"><Ikon ad="paylas" boyut={18} /></span> Paylaş düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye dokunun. Site uygulama gibi açılır, internetsiz de çalışır.</p>
+</div>
+
+<script>
+  const kurulu = () => window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+  const dugmeler = [...document.querySelectorAll<HTMLButtonElement>('[data-yukle]')];
+  let istem: any = null;
+
+  const goster = (acik: boolean) => dugmeler.forEach((d) => (d.hidden = !acik));
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); // tarayıcının kendi bandı yerine düğmemiz
+    istem = e;
+    if (!kurulu()) goster(true);
+  });
+  window.addEventListener('appinstalled', () => { istem = null; goster(false); });
+  dugmeler.forEach((d) => d.addEventListener('click', async () => {
+    if (istem) {
+      istem.prompt();
+      await istem.userChoice.catch(() => null);
+      istem = null;
+      goster(false);
+    } else if (iOS) {
+      kutu.hidden = false;
+    }
+  }));
+
+  // iPhone / iPad Safari: yönerge kutusu (bir kez kapatılınca bu cihazda tekrar açılmaz)
+  const kutu = document.querySelector<HTMLElement>('[data-ios-kutu]')!;
+  const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let kapali = false;
+  try { kapali = localStorage.getItem('ios-kutu-kapali') === '1'; } catch {}
+  if (iOS && !kurulu()) {
+    goster(true); // başlıktaki "Yükle" düğmesi kutuyu açar
+    if (!kapali) kutu.hidden = false;
+  }
+  document.querySelector('[data-ios-kapat]')!.addEventListener('click', () => {
+    kutu.hidden = true;
+    try { localStorage.setItem('ios-kutu-kapali', '1'); } catch {}
+  });
+  if (kurulu()) { goster(false); kutu.hidden = true; }
+</script>

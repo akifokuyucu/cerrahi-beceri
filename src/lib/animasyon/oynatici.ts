@@ -9,6 +9,7 @@ export function oynatici(kok, adimlar, ciz) {
   const SON = adimlar.length - 1;
   const $ = (s) => kok.querySelector(s);
   const yaziEl = $('[data-adim-yazi]'), cubuk = $('[data-cubuk]'), oynat = $('[data-oynat]');
+  const sayac = $('[data-adim-sayac]');
   const geri = $('[data-geri]'), ileri = $('[data-ileri]'), bas = $('[data-bas]'), hizD = $('[data-hiz]');
   let p = 0, oynuyor = false, hiz = 0, son = 0, istek = 0;
 
@@ -16,6 +17,7 @@ export function oynatici(kok, adimlar, ciz) {
     ciz(p);
     const adim = p === 0 ? 0 : Math.min(SON, Math.ceil(p - 1e-9));
     yaziEl.textContent = adimlar[adim];
+    if (sayac) sayac.textContent = adim === 0 ? `${SON} adım` : `Adım ${adim} / ${SON}`;
     cubuk.style.width = (SON ? (p / SON) * 100 : 100) + '%';
     oynat.textContent = oynuyor ? '⏸ Durdur' : p >= SON ? '▶ Tekrar' : '▶ Oynat';
     oynat.setAttribute('aria-label', oynuyor ? 'Durdur' : 'Oynat');

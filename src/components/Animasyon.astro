@@ -9,7 +9,10 @@ const a = ANIMASYONLAR[id];
 if (!a) throw new Error(`Animasyon bulunamadı: ${id}`);
 ---
 <div class="animasyon" data-animasyon={id} data-adimlar={JSON.stringify(a.adimlar)}>
-  <p class="animasyon-baslik">▶ {a.baslik}</p>
+  <div class="animasyon-ust">
+    <p class="animasyon-baslik">{a.baslik}</p>
+    <span class="adim-sayac" data-adim-sayac>{a.adimlar.length - 1} adım</span>
+  </div>
   <div class:list={['gorunumler', { tek: a.gorunumler.length === 1 }]}>
     {a.gorunumler.map((g) => (
       <figure class="gorunum">
@@ -20,12 +23,12 @@ if (!a) throw new Error(`Animasyon bulunamadı: ${id}`);
   </div>
   <p class="adim-yazi" data-adim-yazi aria-live="polite">{a.adimlar[0]}</p>
   <div class="ilerleme-cubugu" aria-hidden="true"><span data-cubuk></span></div>
-  <div class="dugmeler">
+  <div class="dugmeler arac-cubugu">
+    <button class="dugme" type="button" data-bas aria-label="Baştan">↺</button>
     <button class="dugme" type="button" data-geri aria-label="Bir adım geri">⏮</button>
-    <button class="dugme ana" type="button" data-oynat aria-label="Oynat">▶ Oynat</button>
+    <button class="dugme ana oynat" type="button" data-oynat aria-label="Oynat">▶ Oynat</button>
     <button class="dugme" type="button" data-ileri aria-label="Bir adım ileri">⏭</button>
     <button class="dugme" type="button" data-hiz aria-label="Hızı değiştir">Hız 1×</button>
-    <button class="dugme" type="button" data-bas aria-label="Baştan">↺</button>
   </div>
   {liste && (
     <ol class="adim-listesi">

@@ -1,18 +1,94 @@
 ---
+import { getCollection } from 'astro:content';
 import Duzen from '../layouts/Duzen.astro';
+import Ikon from '../components/Ikon.astro';
 import { BOLUMLER } from '../data/bolumler';
+import aletVerisi from '../data/aletler.json';
 import { yol } from '../lib/yol';
+
+const konular = (await getCollection('konular')).filter((k) => !k.id.endsWith('/giris') && !k.id.endsWith('/ortak-ilkeler'));
+const dikisler = await getCollection('dikisler');
+const bolumAdi = Object.fromEntries(BOLUMLER.map((b) => [b.id, b.ad]));
+
+// Arama dizini: sayfa adı, alt satır, bölüm, adres
+const dizin = [
+  ...aletVerisi.aletler.map((a) => ({ a: a.tr, s: [a.en, a.takma].filter(Boolean).join(' · '), b: 'Aletler', u: yol(`aletler/${a.id}/`) })),
+  ...dikisler.map((d) => ({ a: d.data.tr, s: d.data.en, b: 'Dikiş teknikleri', u: yol(`dikis/${d.id}/`) })),
+  ...konular.map((k) => ({ a: k.data.baslik, s: k.data.ozet ?? '', b: bolumAdi[k.id.split('/')[0]] ?? '', u: yol(k.id + '/') })),
+];
+const sayfaSayisi: Record<string, number> = {
+  aletler: aletVerisi.aletler.length,
+  dikis: dikisler.length,
+};
+for (const k of konular) { const b = k.id.split('/')[0]; sayfaSayisi[b] = (sayfaSayisi[b] ?? 0) + 1; }
+const hazir = BOLUMLER.filter((b) => b.hazir && b.id !== 'ilerleme');
+const yakinda = BOLUMLER.filter((b) => !b.hazir);
 ---
 <Duzen baslik="Cerrahi Beceri">
-  <p class="giris">Dikiş ve temel cerrahi beceriler. Bir bölüm seç.</p>
+  <section class="karsilama">
+    <h1>Dikiş ve temel cerrahi beceriler</h1>
+    <p>Aletler, dikiş materyali, dikiş teknikleri ve yara bakımı. Şematik animasyonlarla, internetsiz de açılır.</p>
+  </section>
+
+  <div class="arama" role="search">
+    <label class="arama-kutu">
+      <Ikon ad="ara" boyut={20} />
+      <input type="search" data-ara placeholder="Ara: Kocher, 3/8, tamponlama…" autocomplete="off" aria-label="Sitede ara">
+    </label>
+    <ul class="arama-sonuc liste" data-sonuc hidden></ul>
+    <p class="not" data-sonuc-yok hidden>Sonuç yok.</p>
+  </div>
+  <script type="application/json" data-dizin set:html={JSON.stringify(dizin)} />
+
+  <h2 class="ara-baslik">Bölümler</h2>
   <nav class="bolumler">
-    {BOLUMLER.map((b) => (
-      <a class:list={['bolum', b.hazir ? 'hazir' : 'yakinda']} href={yol(b.id + '/')}>
-        <span class="ikon" aria-hidden="true">{b.ikon}</span>
+    {hazir.map((b) => (
+      <a class="bolum hazir" href={yol(b.id + '/')}>
+        <span class="bolum-ikon"><Ikon ad={b.ikon} boyut={26} /></span>
         <b>{b.ad}</b>
         <small>{b.ozet}</small>
-        <span class="etiket">{b.hazir ? 'Aç' : 'Yakında'}</span>
+        {sayfaSayisi[b.id] && <span class="etiket">{sayfaSayisi[b.id]} sayfa</span>}
       </a>
     ))}
   </nav>
+
+  <h2 class="ara-baslik">Yakında</h2>
+  <ul class="yakinda-liste">
+    {yakinda.map((b) => (
+      <li><a href={yol(b.id + '/')}><Ikon ad={b.ikon} boyut={18} />{b.ad}</a></li>
+    ))}
+  </ul>
+
+  <section class="yukle-kart" data-yukle-kart hidden>
+    <div>
+      <b>Telefona uygulama olarak ekle</b>
+      <p>Ana ekranda simgesi olur, tam ekran ve internetsiz açılır.</p>
+    </div>
+    <button class="dugme ana" type="button" data-yukle><Ikon ad="indir" boyut={18} /> Yükle</button>
+  </section>
 </Duzen>
+
+<script>
+  // Arama: Türkçe büyük/küçük harf ve şapka/nokta farkı gözetmeden
+  const sadele = (s: string) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  type Kayit = { a: string; s: string; b: string; u: string };
+  const dizin: Kayit[] = JSON.parse(document.querySelector('[data-dizin]')!.textContent || '[]');
+  const hazirlik = dizin.map((d) => ({ d, m: sadele(`${d.a} ${d.s} ${d.b}`) }));
+  const girdi = document.querySelector<HTMLInputElement>('[data-ara]')!;
+  const sonuc = document.querySelector<HTMLUListElement>('[data-sonuc]')!;
+  const yok = document.querySelector<HTMLElement>('[data-sonuc-yok]')!;
+  const kacis = (m: string) => m.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  girdi.addEventListener('input', () => {
+    const q = sadele(girdi.value.trim());
+    if (q.length < 2) { sonuc.hidden = true; yok.hidden = true; return; }
+    const parcalar = q.split(/\s+/);
+    const bulunan = hazirlik.filter((h) => parcalar.every((p) => h.m.includes(p))).slice(0, 12);
+    sonuc.innerHTML = bulunan.map(({ d }) => `<li><a href="${d.u}"><span>${kacis(d.a)}<br><small>${kacis([d.b, d.s].filter(Boolean).join(' · '))}</small></span><small>›</small></a></li>`).join('');
+    sonuc.hidden = bulunan.length === 0;
+    yok.hidden = bulunan.length > 0;
+  });
+  // Yükleme kartı: başlıktaki düğme görünür olunca kart da görünür
+  const kart = document.querySelector<HTMLElement>('[data-yukle-kart]')!;
+  const ustDugme = document.querySelector<HTMLElement>('.ust [data-yukle]');
+  if (ustDugme) new MutationObserver(() => (kart.hidden = ustDugme.hidden)).observe(ustDugme, { attributes: true, attributeFilter: ['hidden'] });
+</script>

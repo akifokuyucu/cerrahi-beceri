@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Duzen from '../../layouts/Duzen.astro';
 import IcerikGovdesi from '../../components/IcerikGovdesi.astro';
+import Ikon from '../../components/Ikon.astro';
 import { BOLUMLER } from '../../data/bolumler';
 import { yol } from '../../lib/yol';
 
@@ -25,7 +26,7 @@ const { b, giris, sayfalar } = Astro.props;
 <Duzen baslik={b.ad} ust={yol()} taslak={!!giris?.data.taslak} kaynaklar={giris?.data.kaynaklar}>
   {sayfalar.length === 0 ? (
     <div class="yakinda-sayfa">
-      <div class="ikon" aria-hidden="true">{b.ikon}</div>
+      <div class="ikon"><Ikon ad={b.ikon} boyut={48} /></div>
       <h2>{b.ad}</h2>
       <p>Bu bölüm yakında eklenecek.</p>
       <p><a class="dugme ana" href={yol()}>Ana sayfa</a></p>

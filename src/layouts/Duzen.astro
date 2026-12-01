@@ -3,6 +3,9 @@ import '../styles/genel.css';
 import { yol } from '../lib/yol';
 import { TASLAK_ETIKETI, UYARI } from '../data/ayarlar';
 import { KAYNAKLAR } from '../data/kaynaklar';
+import { ALT_GEZINME } from '../data/bolumler';
+import Ikon from '../components/Ikon.astro';
+import Kurulum from '../components/Kurulum.astro';
 
 interface Props {
   baslik: string;       // üst çubukta görünen ad
@@ -14,6 +17,9 @@ interface Props {
 const { baslik, ust, aciklama = 'Dikiş ve temel cerrahi beceriler: aletler, düğüm, dikiş teknikleri, yara bakımı.', taslak = false, kaynaklar = [] } = Astro.props;
 const kaynakListesi = kaynaklar.map((k) => KAYNAKLAR[k]).filter(Boolean);
 const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Beceri`;
+// alt gezinmede etkin sekme: adresin ilk parçası
+const yerel = Astro.url.pathname.slice(import.meta.env.BASE_URL.length);
+const etkin = (g: string) => (g === '' ? yerel === '' : yerel.startsWith(g));
 ---
 <!doctype html>
 <html lang="tr">
@@ -31,13 +37,16 @@ const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Be
   <title>{sekmeAdi}</title>
   <link rel="manifest" href={yol('manifest.webmanifest')}>
   <link rel="icon" href={yol('simge/simge.svg')} type="image/svg+xml">
-  <link rel="icon" href={yol('simge/simge-192.png')} type="image/png" sizes="192x192">
+  <link rel="icon" href={yol('simge/simge-48.png')} type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href={yol('simge/apple-touch-icon.png')}>
 </head>
 <body>
   <header class="ust">
-    {ust && <a class="geri" href={ust} aria-label="Geri">‹</a>}
+    {ust
+      ? <a class="geri" href={ust} aria-label="Geri"><Ikon ad="geri" /></a>
+      : <img class="ust-simge" src={yol('simge/simge-48.png')} alt="" width="28" height="28">}
     <a class="ust-ad" href={yol()}>{baslik}</a>
+    <button class="yukle-dugmesi" type="button" data-yukle hidden><Ikon ad="indir" boyut={18} /> Yükle</button>
   </header>
   <main>
     {taslak && TASLAK_ETIKETI && <p class="taslak-etiketi">Taslak, hekim onayı bekliyor</p>}
@@ -54,6 +63,14 @@ const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Be
       </details>
     )}
   </footer>
+  <nav class="alt-gezinme" aria-label="Bölümler">
+    {ALT_GEZINME.map((g) => (
+      <a href={yol(g.yol)} class:list={[{ etkin: etkin(g.yol) }]} aria-current={etkin(g.yol) ? 'page' : undefined}>
+        <Ikon ad={g.ikon} boyut={22} /><span>{g.ad}</span>
+      </a>
+    ))}
+  </nav>
+  <Kurulum />
   <script>
     // Çevrimdışı kullanım için service worker (kaynak: src/pages/sw.js.ts)
     if ('serviceWorker' in navigator) {
@@ -63,6 +80,10 @@ const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Be
           .catch((e) => console.warn('Service worker kaydedilemedi:', e));
       });
     }
+    // Geniş tablolar: yana kaydırılabilirse ipucu göster
+    const tabloKontrol = () => document.querySelectorAll<HTMLElement>('.tablo-kutu').forEach((k) => k.classList.toggle('kaydir', k.scrollWidth > k.clientWidth + 2));
+    tabloKontrol();
+    window.addEventListener('resize', tabloKontrol);
   </script>
 </body>
 </html>
