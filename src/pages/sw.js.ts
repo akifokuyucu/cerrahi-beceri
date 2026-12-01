@@ -22,7 +22,7 @@ export const GET: APIRoute = async () => {
   ];
   const dosyalar = [
     'manifest.webmanifest',
-    'simge/simge.svg', 'simge/simge-192.png', 'simge/simge-512.png', 'simge/apple-touch-icon.png',
+    'simge/simge.svg', 'simge/simge-48.png', 'simge/simge-192.png', 'simge/simge-512.png', 'simge/simge-maskable-512.png', 'simge/apple-touch-icon.png',
   ];
   const ON_YUKLE = [...sayfalar, ...dosyalar].map((p) => B + p);
   const SURUM = Date.now().toString(36);
