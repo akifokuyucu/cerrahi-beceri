@@ -3,6 +3,8 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "author": "akifokuyucu",
+  "license": "MIT",
   "engines": {
     "node": ">=22.12.0"
   },
