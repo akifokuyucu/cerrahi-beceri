@@ -1,0 +1,14 @@
+---
+// GitHub Pages bulunamayan adreslerde kökteki 404.html'i gösterir.
+import Duzen from '../layouts/Duzen.astro';
+import Ikon from '../components/Ikon.astro';
+import { yol } from '../lib/yol';
+---
+<Duzen baslik="Sayfa bulunamadı" aciklama="Aradığınız sayfa bulunamadı.">
+  <div class="yakinda-sayfa">
+    <div class="ikon"><Ikon ad="ara" boyut={48} /></div>
+    <h1 class="sayfa-baslik">Sayfa bulunamadı</h1>
+    <p>Aradığınız adres yok ya da taşınmış olabilir.</p>
+    <p><a class="dugme ana" href={yol()}>Ana sayfaya dön</a></p>
+  </div>
+</Duzen>

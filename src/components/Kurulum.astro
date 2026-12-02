@@ -28,7 +28,7 @@ import Ikon from './Ikon.astro';
       await istem.userChoice.catch(() => null);
       istem = null;
       goster(false);
-    } else if (iOS) {
+    } else if (iosSafari) {
       kutu.hidden = false;
     }
   }));
@@ -36,9 +36,12 @@ import Ikon from './Ikon.astro';
   // iPhone / iPad Safari: yönerge kutusu (bir kez kapatılınca bu cihazda tekrar açılmaz)
   const kutu = document.querySelector<HTMLElement>('[data-ios-kutu]')!;
   const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Yönerge "Safari'de Paylaş → Ana Ekrana Ekle" için yazıldı; iOS'ta Chrome, Firefox, Edge, Opera'da menü farklıdır, orada gösterilmez.
+  const safari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|opios|gsa\//i.test(navigator.userAgent);
+  const iosSafari = iOS && safari;
   let kapali = false;
   try { kapali = localStorage.getItem('ios-kutu-kapali') === '1'; } catch {}
-  if (iOS && !kurulu()) {
+  if (iosSafari && !kurulu()) {
     goster(true); // başlıktaki "Yükle" düğmesi kutuyu açar
     if (!kapali) kutu.hidden = false;
   }
