@@ -19,7 +19,7 @@ export function kur([svg]) {
   el(tepsi, 'rect', { x: 70, y: 120, width: 180, height: 50, rx: 8, fill: 'var(--yuzey2)', stroke: 'var(--cizgi)' });
   el(tepsi, 'path', { d: yayYolu(130, 160, 22, -157.5, -22.5), class: 'igne', 'stroke-width': 2.5 });
   el(tepsi, 'path', { d: yayYolu(190, 160, 22, -157.5, -22.5), class: 'igne', 'stroke-width': 2.5 });
-  yazi(tepsi, 160, 112, 'kullanılan iğneler tepside, sayılır', 'isaret-yazi', 'middle');
+  yazi(tepsi, 160, 112, 'kullanılan iğne açıkta bırakılmaz; ameliyat sonunda sayılır', 'isaret-yazi', 'middle');
   const etiket = yazi(svg, 160, 22, '', 'isaret-yazi', 'middle');
   yazi(sahne, nokta(CX, CY, R + 14, aci(0.02))[0], nokta(CX, CY, R + 14, aci(0.02))[1], 'arka uç', 'k-yazi', 'end');
   yazi(sahne, nokta(CX, CY, R + 12, aci(0.98))[0], nokta(CX, CY, R + 12, aci(0.98))[1], 'uç', 'k-yazi', 'start');
@@ -57,6 +57,6 @@ export function kur([svg]) {
     yerlestir(t, egik, donus, buk);
     const [sx, sy] = nokta(CX, CY, R, A0);
     kopuk.setAttribute('d', `M ${sx - 12} ${sy + 4} l 10 10 M ${sx - 2} ${sy + 4} l -10 10`);
-    etiket.textContent = ['', 'doğru yer: arka üçte bir ile orta arası', 'arka uçtan: iğne eğilir, iplik kopar', 'uca yakın: iğne dönmez', k === 4 && f < 0.5 ? 'eğik tutuş' : 'dik açı', 'eğriliği izleyerek bilekle döndür', ''][k] ?? '';
+    etiket.textContent = ['', 'gövdenin arka üçte biri ile ortası arasından tutar', 'arka uçtan tutulmaz: iğne eğilir ya da iplik kopar', 'uca yakın tutulmaz: uç körleşir, iğne dönmez', 'iğneye dik açıyla tutulur', 'eğriliğini izleyerek bilekle döndürülür; itilerek değil', ''][k] ?? '';
   };
 }
