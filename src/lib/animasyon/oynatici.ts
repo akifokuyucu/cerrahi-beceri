@@ -12,15 +12,24 @@ export function oynatici(kok, adimlar, ciz) {
   const sayac = $('[data-adim-sayac]');
   const geri = $('[data-geri]'), ileri = $('[data-ileri]'), bas = $('[data-bas]'), hizD = $('[data-hiz]');
   let p = 0, oynuyor = false, hiz = 0, son = 0, istek = 0;
+  let gosterilenAdim = -1, gosterilenEtiket = ''; // aria-live yalnız değişince yazılsın
 
   function guncelle() {
     ciz(p);
     const adim = p === 0 ? 0 : Math.min(SON, Math.ceil(p - 1e-9));
-    yaziEl.textContent = adimlar[adim];
-    if (sayac) sayac.textContent = adim === 0 ? `${SON} adım` : `Adım ${adim} / ${SON}`;
+    // Adım yazısı (aria-live) yalnız adım değişince yazılır; oynatma sırasında her karede yeniden yazılmaz.
+    if (adim !== gosterilenAdim) {
+      gosterilenAdim = adim;
+      yaziEl.textContent = adimlar[adim];
+      if (sayac) sayac.textContent = adim === 0 ? `${SON} adım` : `Adım ${adim} / ${SON}`;
+    }
     cubuk.style.width = (SON ? (p / SON) * 100 : 100) + '%';
-    oynat.textContent = oynuyor ? '⏸ Durdur' : p >= SON ? '▶ Tekrar' : '▶ Oynat';
-    oynat.setAttribute('aria-label', oynuyor ? 'Durdur' : 'Oynat');
+    const etiket = oynuyor ? 'Durdur' : p >= SON ? 'Tekrar' : 'Oynat';
+    if (etiket !== gosterilenEtiket) {
+      gosterilenEtiket = etiket;
+      oynat.textContent = (oynuyor ? '⏸ ' : '▶ ') + etiket;
+      oynat.setAttribute('aria-label', etiket);
+    }
     geri.disabled = p <= 0;
     ileri.disabled = p >= SON;
     kok.querySelectorAll('[data-adim-no]').forEach((li) => li.classList.toggle('secili', Number(li.dataset.adimNo) === adim));

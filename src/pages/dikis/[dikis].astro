@@ -19,7 +19,7 @@ const BOS = 'Bu başlığın metni hazırlanıyor.';
 ---
 <Duzen baslik={d.tr} ust={yol('dikis/')} aciklama={`${d.tr} (${d.en}): ${d.ne}`} taslak kaynaklar={KAYNAK_GRUPLARI.dikis}>
   <section class="teknik-bilgi">
-    <h2>{d.tr}</h2>
+    <h1 class="teknik-baslik">{d.tr}</h1>
     <p class="en">{d.en}</p>
     {d.dikkat && <p><b>Dikkat:</b> {d.dikkat}</p>}
   </section>

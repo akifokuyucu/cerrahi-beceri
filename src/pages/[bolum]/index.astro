@@ -24,6 +24,7 @@ export async function getStaticPaths() {
 const { b, giris, sayfalar } = Astro.props;
 ---
 <Duzen baslik={b.ad} ust={yol()} taslak={!!giris?.data.taslak} kaynaklar={giris?.data.kaynaklar}>
+  <h1 class="sr-only">{b.ad}</h1>
   {sayfalar.length === 0 ? (
     <div class="yakinda-sayfa">
       <div class="ikon"><Ikon ad={b.ikon} boyut={48} /></div>

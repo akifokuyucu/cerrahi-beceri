@@ -3,7 +3,7 @@
 // iPhone/iPad Safari'de "Paylaş → Ana Ekrana Ekle" yönergesi. Kuruluysa (standalone) hiçbiri görünmez.
 import Ikon from './Ikon.astro';
 ---
-<div class="ios-kutu" data-ios-kutu hidden role="dialog" aria-label="Ana ekrana ekleme">
+<div class="ios-kutu" data-ios-kutu hidden role="dialog" aria-modal="false" aria-label="Ana ekrana ekleme">
   <button class="kapat" type="button" data-ios-kapat aria-label="Kapat"><Ikon ad="kapat" boyut={18} /></button>
   <p><b>Ana ekrana ekle</b></p>
   <p>Safari'de alttaki <span class="paylas-isareti"><Ikon ad="paylas" boyut={18} /></span> Paylaş düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye dokunun. Site uygulama gibi açılır, internetsiz de çalışır.</p>
@@ -29,7 +29,7 @@ import Ikon from './Ikon.astro';
       istem = null;
       goster(false);
     } else if (iosSafari) {
-      kutu.hidden = false;
+      ac(true);
     }
   }));
 
@@ -41,13 +41,41 @@ import Ikon from './Ikon.astro';
   const iosSafari = iOS && safari;
   let kapali = false;
   try { kapali = localStorage.getItem('ios-kutu-kapali') === '1'; } catch {}
+
+  // Kutu iki biçimde açılır: sayfa yüklenince bilgi bandı olarak (odağı çalmaz) ve "Yükle" düğmesiyle modal olarak
+  // (odak içeri alınır, Tab kutunun içinde döner, kapanınca odak düğmeye geri döner). Esc ikisini de kapatır.
+  const kapatDugme = document.querySelector<HTMLButtonElement>('[data-ios-kapat]')!;
+  let modal = false;
+  let oncekiOdak: HTMLElement | null = null;
+  function ac(modalAcik: boolean) {
+    kutu.hidden = false;
+    modal = modalAcik;
+    kutu.setAttribute('aria-modal', modalAcik ? 'true' : 'false');
+    if (modalAcik) { oncekiOdak = document.activeElement as HTMLElement | null; kapatDugme.focus(); }
+  }
+  function kapat() {
+    kutu.hidden = true;
+    modal = false;
+    kutu.setAttribute('aria-modal', 'false');
+    try { localStorage.setItem('ios-kutu-kapali', '1'); } catch {}
+    if (oncekiOdak) { oncekiOdak.focus(); oncekiOdak = null; }
+  }
   if (iosSafari && !kurulu()) {
     goster(true); // başlıktaki "Yükle" düğmesi kutuyu açar
-    if (!kapali) kutu.hidden = false;
+    if (!kapali) ac(false);
   }
-  document.querySelector('[data-ios-kapat]')!.addEventListener('click', () => {
-    kutu.hidden = true;
-    try { localStorage.setItem('ios-kutu-kapali', '1'); } catch {}
+  kapatDugme.addEventListener('click', kapat);
+  document.addEventListener('keydown', (e) => {
+    if (kutu.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); kapat(); return; }
+    if (e.key !== 'Tab' || !modal) return;
+    const odaklanabilir = [...kutu.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hidden);
+    if (!odaklanabilir.length) return;
+    const ilk = odaklanabilir[0], son = odaklanabilir[odaklanabilir.length - 1];
+    const etkin = document.activeElement;
+    if (!kutu.contains(etkin)) { e.preventDefault(); ilk.focus(); }
+    else if (e.shiftKey && etkin === ilk) { e.preventDefault(); son.focus(); }
+    else if (!e.shiftKey && etkin === son) { e.preventDefault(); ilk.focus(); }
   });
   if (kurulu()) { goster(false); kutu.hidden = true; }
 </script>

@@ -10,6 +10,7 @@ const konu = await getEntry('konular', 'aletler/giris');
 const aileSirasi = Object.keys(veri.aileler) as (keyof typeof veri.aileler)[];
 ---
 <Duzen baslik="Aletler" ust={yol()} taslak={konu?.data.taslak} kaynaklar={konu?.data.kaynaklar}>
+  <h1 class="sr-only">Aletler</h1>
   <ul class="liste">
     <li><a href={yol('aletler/steril-alan/')}><span>Steril alan<br><small>El yıkama, önlük ve eldiven, antisepsi, örtüleme, alet sayımı</small></span><small>›</small></a></li>
   </ul>
