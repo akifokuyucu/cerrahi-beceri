@@ -11,6 +11,7 @@ import { kur as pansumanDegistirme } from './pansuman-degistirme';
 import { kur as temizlemeYonu } from './temizleme-yonu';
 import { kur as tamponlama } from './tamponlama';
 import { kur as kapaliAcik } from './kapali-acik';
+import { kur as tamponlamaKarsilastirma } from './tamponlama-karsilastirma';
 import * as D from './dikisler';
 
 export const KAYIT = {
@@ -23,6 +24,7 @@ export const KAYIT = {
   'pansuman-degistirme': pansumanDegistirme,
   'temizleme-yonu': temizlemeYonu,
   tamponlama,
+  'tamponlama-karsilastirma': tamponlamaKarsilastirma,
   'kapali-acik': kapaliAcik,
   'basit-devamli': D.basitDevamli,
   'kilitli-devamli': D.kilitliDevamli,

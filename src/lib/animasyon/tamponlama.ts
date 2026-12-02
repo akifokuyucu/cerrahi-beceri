@@ -1,13 +1,25 @@
 // @ts-nocheck
-// 19. Açık yara tamponlama (kesit): tabandan doldurma; sıkı / gevşek / doğru karşılaştırması.
-import { el, yazi, gor, adimi, kismi, ara, yumusak } from './araclar';
+// 19. Açık yara tamponlama (kesit): kaynaktaki 9 adım. Sıkı / gevşek / doğru karşılaştırması: tamponlama-karsilastirma.ts
+// 5. ve 6. adımda gazlı bez TEK PARÇA bir yol olarak çizilir: tünelin dibinden başlar, tabandan yukarı doldurur,
+// ucu yaranın dışında kalır (parça unutulmasın).
+import { el, yazi, gor, adimi, ara, yumusak } from './araclar';
+
+export const bosluk = (agiz) => `M 10 40 H ${160 - agiz} C ${150 - agiz} 90, 120 150, 160 152 C 200 150, ${170 + agiz} 90, ${160 + agiz} 40 H 310 V 185 H 10 Z`;
+
+/** Tek parça gazlı bez: tünel dibi → tünel ağzı → taban → zikzak dolgu → dışarıda kalan uç. */
+export function tekParcaYol() {
+  const tunel = 'M 280 148 C 250 150, 220 140, 192 128';
+  const baglanti = 'C 175 138, 150 148, 140 146';
+  let zikzak = '';
+  for (let i = 0; i < 9; i++) zikzak += ` L ${i % 2 ? 140 - i * 2.5 : 180 + i * 2.5} ${140 - i * 11}`;
+  const uc = ' L 200 14';
+  return { d: `${tunel} ${baglanti}${zikzak}${uc}`, parcalar: [`${tunel}`, `M 192 128 ${baglanti}${zikzak}`, 'M 200 52 L 200 14'] };
+}
 
 export function kur([svg]) {
-  // doku ve boşluk; sağ altta tünel
-  const bosluk = (agiz) => `M 10 40 H ${160 - agiz} C ${150 - agiz} 90, 120 150, 160 152 C 200 150, ${170 + agiz} 90, ${160 + agiz} 40 H 310 V 185 H 10 Z`;
   const doku = el(svg, 'path', { d: bosluk(48), class: 'k-der' });
   el(svg, 'path', { d: 'M 10 40 H 112 M 208 40 H 310', stroke: 'var(--cilt-ust)', 'stroke-width': 8 });
-  const tunel = el(svg, 'path', { d: 'M 192 128 C 220 140, 250 150, 280 148', stroke: 'var(--zemin)', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' });
+  el(svg, 'path', { d: 'M 192 128 C 220 140, 250 150, 280 148', stroke: 'var(--zemin)', 'stroke-width': 9, fill: 'none', 'stroke-linecap': 'round' });
   yazi(svg, 286, 166, 'tünel', 'k-yazi', 'end');
   // taban dokusu renkleri (değerlendirme)
   const taban = el(svg, 'g', {});
@@ -20,21 +32,30 @@ export function kur([svg]) {
   const sayac = yazi(svg, 250, 30, '', 'isaret-yazi', 'middle');
   const damlalar = [0, 1, 2, 3].map(() => el(svg, 'circle', { r: 3, fill: 'var(--steril)' }));
   const serit = el(svg, 'rect', { x: 230, y: 55, width: 60, height: 16, rx: 3, class: 'gazli' });
-  // tabandan yukarı zikzak dolgu
-  let d = 'M 140 146';
-  for (let i = 0; i < 9; i++) { const y = 140 - i * 11; d += ` L ${i % 2 ? 140 - i * 2.5 : 180 + i * 2.5} ${y}`; }
-  const dolgu = el(svg, 'path', { d, stroke: 'var(--gazli)', 'stroke-width': 11, fill: 'none', 'stroke-linejoin': 'round' });
+
+  // Tek parça gazlı bez (tek <path>); görünen kısım bir "pencere" olarak ayarlanır
+  const { d, parcalar } = tekParcaYol();
+  const dolgu = el(svg, 'path', { d, stroke: 'var(--gazli)', 'stroke-width': 11, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
   const dolguKenar = el(svg, 'path', { d, stroke: 'var(--soluk)', 'stroke-width': 0.8, fill: 'none' });
-  const tunelSerit = el(svg, 'path', { d: 'M 280 148 C 250 150, 220 140, 192 128 C 175 118, 175 60, 186 30', stroke: 'var(--gazli)', 'stroke-width': 6, fill: 'none' });
+  const olc = (pd) => { const t = el(svg, 'path', { d: pd }); const u = t.getTotalLength(); t.remove(); return u; };
+  const L1 = olc(parcalar[0]), L2 = olc(parcalar[1]), L3 = olc(parcalar[2]);
+  const TOPLAM = dolgu.getTotalLength();
+  function pencere(bas, son) {
+    const goster = son - bas > 0.5;
+    for (const e of [dolgu, dolguKenar]) {
+      e.style.strokeDasharray = `0 ${Math.max(0, bas)} ${Math.max(0, son - bas)} ${TOPLAM}`;
+      e.style.strokeDashoffset = '0';
+      e.style.visibility = goster ? 'visible' : 'hidden';
+    }
+  }
+
   const ortu = el(svg, 'rect', { x: 95, y: 22, width: 130, height: 16, rx: 4, class: 'ortu' });
   const kayit = yazi(svg, 160, 16, '', 'isaret-yazi', 'middle');
-  const kenar = el(svg, 'path', { class: 'kirmizi', 'stroke-width': 3 });
 
   return function ciz(p) {
     const { k, f } = adimi(p);
     const g = yumusak(f);
-    // boşluk ağzı: gevşekte kapanmaya başlar
-    doku.setAttribute('d', bosluk(k === 11 ? ara(48, 22, g) : 48));
+    doku.setAttribute('d', bosluk(48));
     gor(eskiTampon, k <= 1, k === 1 ? 1 - g : 1);
     eskiTampon.setAttribute('transform', k === 1 ? `translate(0 ${-60 * g})` : '');
     sayac.textContent = k === 1 ? `çıkan parça: ${f > 0.6 ? 1 : 0}` : k === 8 ? 'konulan parça: 1' : '';
@@ -48,14 +69,13 @@ export function kur([svg]) {
     gor(taban, k === 3); gor(tabanYazi, k === 3);
     gor(serit, k === 4);
     serit.setAttribute('transform', k === 4 ? `translate(${30 * g} 0) scale(${1 - 0.3 * g} 1)` : '');
-    const dolu = k === 5 ? g : k >= 6 && k <= 9 ? 1 : k === 10 || k === 12 ? 1 : k === 11 ? 0.45 : 0;
-    kismi(dolgu, dolu); kismi(dolguKenar, dolu);
-    const kalin = k === 10 ? 16 : 11;
-    dolgu.style.strokeWidth = kalin;
-    kismi(tunelSerit, k === 6 ? g : k >= 7 && k <= 9 ? 1 : 0);
-    gor(ortu, k >= 7 && k <= 9);
-    kayit.textContent = k === 9 ? 'genellikle günde 1–2 kez' : k === 10 ? 'fazla sıkı' : k === 11 ? 'gevşek: üst erken kapanır' : k === 12 ? 'doğru: ne sıkı ne gevşek' : '';
-    kenar.setAttribute('d', k === 10 ? 'M 112 44 C 98 90, 118 152, 160 156 C 202 152, 222 90, 208 44' : '');
-    kenar.setAttribute('class', 'kirmizi');
+
+    // 5. adım: tabandan yukarı doldurma (+ dışarıda kalan uç); 6. adım: aynı parça tünelin dibine uzanır
+    const dolum = k === 5 ? g : k > 5 ? 1 : 0;
+    const tunelDolum = k === 6 ? g : k > 6 ? 1 : 0;
+    pencere(L1 * (1 - tunelDolum), L1 + (L2 + L3) * dolum);
+
+    gor(ortu, k >= 7);
+    kayit.textContent = k === 9 ? 'günde bir ya da iki kez, ya da hekim istemine göre' : '';
   };
 }

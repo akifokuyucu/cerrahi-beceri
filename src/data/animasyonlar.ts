@@ -135,11 +135,19 @@ export const ANIMASYONLAR: Record<string, AnimasyonTanimi> = {
       "7. Üstüne emici kuru örtü.",
       "8. Kayıt: konulan parça sayısı. Derinliği 1 cm'den fazla olan boşlukta çıkan ve giren parça sayısı mutlaka yazılır.",
       "9. Sıklık: genellikle günde bir ya da iki kez, ya da hekim istemine göre.",
-      "10. Fazla sıkı tampon kanlanmayı bozar.",
-      "11. Gevşek tampon üstün erken kapanmasına yol açar.",
-      "12. Tüm yüzeylere değsin, ne sıkı ne gevşek.",
     ],
     taslak: false,
+  },
+  'tamponlama-karsilastirma': {
+    baslik: 'Tampon: sıkı, gevşek, doğru (karşılaştırma)',
+    gorunumler: [{ etiket: 'Kesit: üç tamponlama yan yana' }],
+    adimlar: [
+      'Tamponun ne sıkı ne gevşek olması gerekir.',
+      'Sıkı: fazla sıkı tampon kanlanmayı bozar.',
+      'Gevşek: gevşek tampon üstün erken kapanmasına yol açar.',
+      'Doğru: tüm yüzeylere değer, ne sıkı ne gevşek.',
+    ],
+    taslak: true,
   },
   'kapali-acik': {
     baslik: 'Kapalı ↔ açık pansuman',

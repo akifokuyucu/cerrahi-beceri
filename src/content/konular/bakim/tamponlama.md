@@ -17,4 +17,6 @@ kaynaklar: [wet-to-moist, wounds-canada, nice-esmpb2]
 
 ::animasyon tamponlama::
 
+::animasyon tamponlama-karsilastirma::
+
 Not: gazlı bez tamponun modern alternatiflerden (aljinat, köpük, negatif basınçlı yara tedavisi) üstün olduğu gösterilmemiştir; aljinat tamponun çıkarılması daha az ağrılı bulunmuştur. Seçim yaranın değerlendirmesine ve kurumun olanağına göre yapılır.
