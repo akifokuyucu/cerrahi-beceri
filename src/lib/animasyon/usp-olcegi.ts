@@ -2,9 +2,9 @@
 // 6. USP kalınlık ölçeği: 2'den 7-0'a ipliklerin göreli kalınlığı (büyütülmüş), metrik karşılığı.
 import { el, yazi, gor, adimi, kismi } from './araclar';
 
-// Kaynak tablodaki çap aralıklarının ortası (mm); çizgi kalınlığı = çap × 40 (büyütme)
+// Kaynak tablodaki çap aralıklarının ortası (mm); 2-0: 0,30–0,34; çizgi kalınlığı = çap × 40 (büyütme)
 export const USP = [
-  ['2', '5', 0.545], ['1', '4', 0.445], ['0', '3,5', 0.37], ['2-0', '3', 0.295], ['3-0', '2', 0.22],
+  ['2', '5', 0.545], ['1', '4', 0.445], ['0', '3,5', 0.37], ['2-0', '3', 0.32], ['3-0', '2', 0.22],
   ['4-0', '1,5', 0.17], ['5-0', '1', 0.12], ['6-0', '0,7', 0.08], ['7-0 ve altı', '0,5 ve altı', 0.05],
 ];
 

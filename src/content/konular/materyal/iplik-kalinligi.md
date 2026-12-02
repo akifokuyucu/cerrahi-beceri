@@ -13,7 +13,7 @@ kaynaklar: [usask, bbraun, msd-iplik, tidsskriftet]
 | 2 | 5 | 0,50–0,59 | Kalın fasya, retansiyon |
 | 1 | 4 | 0,40–0,49 | Karın fasyası |
 | 0 | 3,5 | 0,35–0,39 | Fasya, büyük damar bağlama |
-| 2-0 | 3 | 0,25–0,34 | Ciltaltı, bağlama, dren tespiti |
+| 2-0 | 3 | 0,30–0,34 | Ciltaltı, bağlama, dren tespiti |
 | 3-0 | 2 | 0,20–0,24 | Gövde cildi, bağırsak |
 | 4-0 | 1,5 | 0,15–0,19 | Kol, el cildi; intradermal |
 | 5-0 | 1 | 0,10–0,14 | Yüz |

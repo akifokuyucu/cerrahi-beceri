@@ -83,7 +83,7 @@ export const ANIMASYONLAR: Record<string, AnimasyonTanimi> = {
       '1. USP 2 · metrik 5 · 0,50–0,59 mm · Kalın fasya, retansiyon',
       '2. USP 1 · metrik 4 · 0,40–0,49 mm · Karın fasyası',
       '3. USP 0 · metrik 3,5 · 0,35–0,39 mm · Fasya, büyük damar bağlama',
-      '4. USP 2-0 · metrik 3 · 0,25–0,34 mm · Ciltaltı, bağlama, dren tespiti',
+      '4. USP 2-0 · metrik 3 · 0,30–0,34 mm · Ciltaltı, bağlama, dren tespiti',
       '5. USP 3-0 · metrik 2 · 0,20–0,24 mm · Gövde cildi, bağırsak',
       '6. USP 4-0 · metrik 1,5 · 0,15–0,19 mm · Kol, el cildi; intradermal',
       '7. USP 5-0 · metrik 1 · 0,10–0,14 mm · Yüz',
