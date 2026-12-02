@@ -15,7 +15,12 @@ interface Props {
   kaynaklar?: string[]; // src/data/kaynaklar.ts kimlikleri
 }
 const { baslik, ust, aciklama = 'Dikiş ve temel cerrahi beceriler: aletler, düğüm, dikiş teknikleri, yara bakımı.', taslak = false, kaynaklar = [] } = Astro.props;
-const kaynakListesi = kaynaklar.map((k) => KAYNAKLAR[k]).filter(Boolean);
+// Bilinmeyen kaynak kimliği sessizce atlanmaz: derleme hata verir (yazım hatası, silinmiş kaynak).
+const kaynakListesi = kaynaklar.map((k) => {
+  const kaynak = KAYNAKLAR[k];
+  if (!kaynak) throw new Error(`Bilinmeyen kaynak kimliği "${k}" (${baslik}). src/data/kaynaklar.ts içinde tanımlı olmalı.`);
+  return kaynak;
+});
 const sekmeAdi = baslik === 'Cerrahi Beceri' ? baslik : `${baslik} · Cerrahi Beceri`;
 // alt gezinmede etkin sekme: adresin ilk parçası
 const yerel = Astro.url.pathname.slice(import.meta.env.BASE_URL.length);

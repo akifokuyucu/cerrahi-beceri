@@ -5,7 +5,7 @@ import veri from '../../data/aletler.json';
 import { yol } from '../../lib/yol';
 import { KAYNAK_GRUPLARI } from '../../data/kaynaklar';
 ---
-<Duzen baslik="Aletler: Kartlar" ust={yol('aletler/')} taslak kaynaklar={KAYNAK_GRUPLARI.aletler}>
+<Duzen baslik="Aletler: Kartlar" ust={yol('aletler/')} taslak={veri.aletler.some((a) => a.taslak)} kaynaklar={KAYNAK_GRUPLARI.aletler}>
   <h1 class="sr-only">Aletler: kartlar</h1>
   <AletKartlari aletler={veri.aletler} aileler={veri.aileler} />
   <p class="not">Görseller şematik yer tutucudur. Servis ağzı adlar hastaneden hastaneye değişir.</p>

@@ -1,5 +1,5 @@
 {
-  "aciklama": "Kaynak öğrenme planındaki alet tablolarından (0.2). Metin tablodan olduğu gibi taşındı; kaynakta olmayan alan boş bırakıldı.",
+  "aciklama": "Kaynak öğrenme planındaki alet tablolarından (0.2). Metin tablodan olduğu gibi taşındı; kaynakta olmayan alan boş bırakıldı. Her kayıtta 'taslak' alanı: true = hekim onayı bekliyor; onaylanan kayıtta false yapılır.",
   "aileler": {
     "kesici": "Kesici aletler",
     "tutucu": "Tutan ve kavrayan aletler",
@@ -21,7 +21,8 @@
       "aile": "kesici",
       "kullanim": "Kesi",
       "koken": "Bistüri: Fransızca bistouri; İtalyan Pistoia kentinin bıçaklarına bağlanır. Neşter: Farsça nişter. Scalpel: Latince scalpellum (scalpere = oymak)",
-      "cizim": "bisturi"
+      "cizim": "bisturi",
+      "taslak": true
     },
     {
       "id": "bisturi-sapi",
@@ -31,7 +32,8 @@
       "aile": "kesici",
       "kullanim": "Uç takılır",
       "koken": "Charles Bard ve Morgan Parker, ABD (1910'lar), değiştirilebilir uç",
-      "cizim": "bisturi"
+      "cizim": "bisturi",
+      "taslak": true
     },
     {
       "id": "bisturi-ucu",
@@ -41,7 +43,8 @@
       "aile": "kesici",
       "kullanim": "10: cilt kesisi; 11: sivri, apse/delik; 15: küçük, ince iş",
       "koken": "",
-      "cizim": "bisturi"
+      "cizim": "bisturi",
+      "taslak": true
     },
     {
       "id": "metzenbaum",
@@ -51,7 +54,8 @@
       "aile": "kesici",
       "kullanim": "Doku diseksiyonu, ince",
       "koken": "Myron Metzenbaum, ABD cerrahı (1930'lar). İplik kesmek için kullanılmaz",
-      "cizim": "makas"
+      "cizim": "makas",
+      "taslak": true
     },
     {
       "id": "mayo-makas",
@@ -61,7 +65,8 @@
       "aile": "kesici",
       "kullanim": "Kalın doku, fasya, iplik",
       "koken": "Mayo kardeşler, Mayo Clinic",
-      "cizim": "makas"
+      "cizim": "makas",
+      "taslak": true
     },
     {
       "id": "iplik-makasi",
@@ -71,7 +76,8 @@
       "aile": "kesici",
       "kullanim": "İplik kesmek",
       "koken": "",
-      "cizim": "makas"
+      "cizim": "makas",
+      "taslak": true
     },
     {
       "id": "dikis-alma-makasi",
@@ -81,7 +87,8 @@
       "aile": "kesici",
       "kullanim": "Ucunda kanca var",
       "koken": "",
-      "cizim": "makas"
+      "cizim": "makas",
+      "taslak": true
     },
     {
       "id": "portegu",
@@ -91,7 +98,8 @@
       "aile": "tutucu",
       "kullanim": "İğneyi tutmak",
       "koken": "Fransızca porte-aiguille = iğne taşıyıcı",
-      "cizim": "portegu"
+      "cizim": "portegu",
+      "taslak": true
     },
     {
       "id": "mayo-hegar",
@@ -101,7 +109,8 @@
       "aile": "tutucu",
       "kullanim": "Standart",
       "koken": "Alfred Hegar, Alman jinekolog",
-      "cizim": "portegu"
+      "cizim": "portegu",
+      "taslak": true
     },
     {
       "id": "penset",
@@ -111,7 +120,8 @@
       "aile": "tutucu",
       "kullanim": "Damar, bağırsak",
       "koken": "Penset: Fransızca pincette (küçük kıskaç). Forceps: Latince, demirci maşası",
-      "cizim": "penset"
+      "cizim": "penset",
+      "taslak": true
     },
     {
       "id": "cerrahi-penset",
@@ -121,7 +131,8 @@
       "aile": "tutucu",
       "kullanim": "Cilt, fasya",
       "koken": "Dişli uç dokuyu ezmeden tutar",
-      "cizim": "penset"
+      "cizim": "penset",
+      "taslak": true
     },
     {
       "id": "adson",
@@ -131,7 +142,8 @@
       "aile": "tutucu",
       "kullanim": "Cilt dikişinde ince tutuş",
       "koken": "Alfred W. Adson, Mayo nöroşirürjiyeni",
-      "cizim": "penset"
+      "cizim": "penset",
+      "taslak": true
     },
     {
       "id": "debakey-penseti",
@@ -141,7 +153,8 @@
       "aile": "tutucu",
       "kullanim": "Atravmatik, damar ve bağırsak",
       "koken": "Michael E. DeBakey, damar cerrahı",
-      "cizim": "penset"
+      "cizim": "penset",
+      "taslak": true
     },
     {
       "id": "allis",
@@ -151,7 +164,8 @@
       "aile": "tutucu",
       "kullanim": "Doku tutma (biraz travmatik)",
       "koken": "Oscar H. Allis, Philadelphia cerrahı",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "babcock-klempi",
@@ -161,7 +175,8 @@
       "aile": "tutucu",
       "kullanim": "Bağırsak, tüp (atravmatik, halka uçlu)",
       "koken": "William W. Babcock, Philadelphia cerrahı",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "tampon-pensi",
@@ -171,7 +186,8 @@
       "aile": "tutucu",
       "kullanim": "Gazlıkla silme, cilt boyama",
       "koken": "",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "kompres-klempi",
@@ -181,7 +197,8 @@
       "aile": "tutucu",
       "kullanim": "Örtüyü tutturmak",
       "koken": "Backhaus",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "mosquito",
@@ -191,7 +208,8 @@
       "aile": "klemp",
       "kullanim": "En küçük, ince damar",
       "koken": "William S. Halsted, Johns Hopkins; \"sivrisinek\" küçüklüğünden",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "kelly",
@@ -201,7 +219,8 @@
       "aile": "klemp",
       "kullanim": "Orta boy, dişler ucun yarısında",
       "koken": "Howard A. Kelly, Johns Hopkins jinekoloğu",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "crile-klempi",
@@ -211,7 +230,8 @@
       "aile": "klemp",
       "kullanim": "Kelly benzeri, dişler boydan boya",
       "koken": "George W. Crile, Cleveland Clinic kurucusu",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "pean-klempi",
@@ -221,7 +241,8 @@
       "aile": "klemp",
       "kullanim": "Büyük, düz ya da eğri",
       "koken": "Jules-Émile Péan, Paris",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "kocher",
@@ -231,7 +252,8 @@
       "aile": "klemp",
       "kullanim": "Ucunda diş var, fasya tutar",
       "koken": "Emil Theodor Kocher, Bern; 1909 Nobel (tiroid çalışmaları)",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "dik-acili-klemp",
@@ -241,7 +263,8 @@
       "aile": "klemp",
       "kullanim": "Damarın arkasından dolanmak",
       "koken": "Samuel J. Mixter",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "satinsky-klempi",
@@ -251,7 +274,8 @@
       "aile": "klemp",
       "kullanim": "Damarı yan klempe almak",
       "koken": "Victor P. Satinsky",
-      "cizim": "klemp"
+      "cizim": "klemp",
+      "taslak": true
     },
     {
       "id": "farabeuf",
@@ -261,7 +285,8 @@
       "aile": "ekartor",
       "kullanim": "Yüzeyel, iki uçlu",
       "koken": "Louis H. Farabeuf, Paris anatomisti",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "langenbeck-ekartoru",
@@ -271,7 +296,8 @@
       "aile": "ekartor",
       "kullanim": "Yüzeyel-orta",
       "koken": "Bernhard von Langenbeck, Berlin",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "tirmik-ekartor",
@@ -281,7 +307,8 @@
       "aile": "ekartor",
       "kullanim": "Cilt-ciltaltı",
       "koken": "Richard von Volkmann",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "deaver-ekartoru",
@@ -291,7 +318,8 @@
       "aile": "ekartor",
       "kullanim": "Derin karın, \"soru işareti\"",
       "koken": "John B. Deaver, Philadelphia",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "richardson-ekartoru",
@@ -301,7 +329,8 @@
       "aile": "ekartor",
       "kullanim": "Karın duvarı",
       "koken": "",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "balfour-ekartoru",
@@ -311,7 +340,8 @@
       "aile": "ekartor",
       "kullanim": "Kendinden tutuculu, laparotomi",
       "koken": "Donald C. Balfour, Mayo",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "weitlaner-gelpi",
@@ -321,7 +351,8 @@
       "aile": "ekartor",
       "kullanim": "Kendinden tutuculu, küçük alan",
       "koken": "",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "malleable-spatul",
@@ -331,7 +362,8 @@
       "aile": "ekartor",
       "kullanim": "Bağırsağı korumak",
       "koken": "",
-      "cizim": "ekartor"
+      "cizim": "ekartor",
+      "taslak": true
     },
     {
       "id": "yankauer",
@@ -341,7 +373,8 @@
       "aile": "diger",
       "kullanim": "",
       "koken": "Sidney Yankauer, KBB uzmanı",
-      "cizim": "aspirator"
+      "cizim": "aspirator",
+      "taslak": true
     },
     {
       "id": "poole",
@@ -351,7 +384,8 @@
       "aile": "diger",
       "kullanim": "",
       "koken": "",
-      "cizim": "aspirator"
+      "cizim": "aspirator",
+      "taslak": true
     },
     {
       "id": "koter",
@@ -361,7 +395,8 @@
       "aile": "diger",
       "kullanim": "monopolar/bipolar",
       "koken": "cautery: Yunanca kaustērion = yakan demir",
-      "cizim": "koter"
+      "cizim": "koter",
+      "taslak": true
     },
     {
       "id": "stapler",
@@ -371,7 +406,8 @@
       "aile": "diger",
       "kullanim": "deri, lineer, sirküler",
       "koken": "",
-      "cizim": "stapler"
+      "cizim": "stapler",
+      "taslak": true
     }
   ]
 }

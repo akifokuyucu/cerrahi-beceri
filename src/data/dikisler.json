@@ -1,14 +1,14 @@
 [
-  { "id": "basit-tek-tek", "tr": "Basit tek tek", "en": "Simple interrupted", "ne": "En sık cilt kapaması, \"iş beygiri\"", "dikkat": "Giriş-çıkış simetrik, kenar biraz dışa dönük (eversiyon)", "animasyon": "basit-tek-tek" },
-  { "id": "basit-devamli", "animasyon": "basit-devamli", "tr": "Basit devamlı (kesintisiz)", "en": "Simple running / continuous", "ne": "Uzun, düz, gerginliksiz yara", "dikkat": "Hızlı; bir yer kopsa hepsi açılır" },
-  { "id": "kilitli-devamli", "animasyon": "kilitli-devamli", "tr": "Kilitli devamlı (feston)", "en": "Running locked / blanket", "ne": "Hemostaz gereken yer", "dikkat": "Doku beslenmesini bozabilir" },
-  { "id": "dikey-matris", "animasyon": "dikey-matris", "tr": "Dikey matris (Donati)", "en": "Vertical mattress", "ne": "Kenar içe kıvrılıyorsa, gergin yara, eversiyon", "dikkat": "Sıkarsan iz bırakır (\"tren yolu\"); erken al" },
-  { "id": "yatay-matris", "animasyon": "yatay-matris", "tr": "Yatay matris (\"U\" dikiş)", "en": "Horizontal mattress", "ne": "Gerginliği dağıtmak, saçlı deride kanama kontrolü", "dikkat": "Fazla sıkılırsa altındaki cilt nekrozu" },
-  { "id": "kose-dikisi", "animasyon": "kose-dikisi", "tr": "Köşe dikişi (yarı gömülü yatay matris)", "en": "Corner stitch / half-buried horizontal mattress", "ne": "T, V, Y biçimli yaralarda flep ucu", "dikkat": "Flep ucunun beslenmesini korur" },
-  { "id": "intradermal", "animasyon": "intradermal", "tr": "İntradermal (intrakutan, subkutiküler)", "en": "Subcuticular running", "ne": "Estetik, gerginliksiz yara", "dikkat": "Cilt yüzeyinde iz yok; gergin yarada zayıf" },
-  { "id": "gomulu-dermal", "animasyon": "gomulu-dermal", "tr": "Gömülü dermal", "en": "Buried (deep) dermal", "ne": "Gerginliği alt katmanda almak", "dikkat": "Düğüm derine gömülür" },
-  { "id": "sekiz-dikis", "animasyon": "sekiz-dikis", "tr": "\"8\" dikiş", "en": "Figure-of-eight", "ne": "Hemostaz, fasya", "dikkat": "" },
-  { "id": "kese-agzi", "animasyon": "kese-agzi", "tr": "Kese ağzı", "en": "Purse-string", "ne": "Stoma, gastrostomi, apendiks güdüğü", "dikkat": "" },
-  { "id": "retansiyon", "tr": "Retansiyon dikişi", "en": "Retention suture", "ne": "Yüksek riskli karın kapama", "dikkat": "Kliniğe göre" },
-  { "id": "stapler-yapistirici-strip", "tr": "Cilt stapleri, doku yapıştırıcısı, strip", "en": "Staples, tissue adhesive, adhesive strips", "ne": "Hızlı / çocuk / yüzeyel", "dikkat": "Yapıştırıcı gergin yarada kullanılmaz" }
+  { "id": "basit-tek-tek", "taslak": true, "tr": "Basit tek tek", "en": "Simple interrupted", "ne": "En sık cilt kapaması, \"iş beygiri\"", "dikkat": "Giriş-çıkış simetrik, kenar biraz dışa dönük (eversiyon)", "animasyon": "basit-tek-tek" },
+  { "id": "basit-devamli", "taslak": true, "animasyon": "basit-devamli", "tr": "Basit devamlı (kesintisiz)", "en": "Simple running / continuous", "ne": "Uzun, düz, gerginliksiz yara", "dikkat": "Hızlı; bir yer kopsa hepsi açılır" },
+  { "id": "kilitli-devamli", "taslak": true, "animasyon": "kilitli-devamli", "tr": "Kilitli devamlı (feston)", "en": "Running locked / blanket", "ne": "Hemostaz gereken yer", "dikkat": "Doku beslenmesini bozabilir" },
+  { "id": "dikey-matris", "taslak": true, "animasyon": "dikey-matris", "tr": "Dikey matris (Donati)", "en": "Vertical mattress", "ne": "Kenar içe kıvrılıyorsa, gergin yara, eversiyon", "dikkat": "Sıkarsan iz bırakır (\"tren yolu\"); erken al" },
+  { "id": "yatay-matris", "taslak": true, "animasyon": "yatay-matris", "tr": "Yatay matris (\"U\" dikiş)", "en": "Horizontal mattress", "ne": "Gerginliği dağıtmak, saçlı deride kanama kontrolü", "dikkat": "Fazla sıkılırsa altındaki cilt nekrozu" },
+  { "id": "kose-dikisi", "taslak": true, "animasyon": "kose-dikisi", "tr": "Köşe dikişi (yarı gömülü yatay matris)", "en": "Corner stitch / half-buried horizontal mattress", "ne": "T, V, Y biçimli yaralarda flep ucu", "dikkat": "Flep ucunun beslenmesini korur" },
+  { "id": "intradermal", "taslak": true, "animasyon": "intradermal", "tr": "İntradermal (intrakutan, subkutiküler)", "en": "Subcuticular running", "ne": "Estetik, gerginliksiz yara", "dikkat": "Cilt yüzeyinde iz yok; gergin yarada zayıf" },
+  { "id": "gomulu-dermal", "taslak": true, "animasyon": "gomulu-dermal", "tr": "Gömülü dermal", "en": "Buried (deep) dermal", "ne": "Gerginliği alt katmanda almak", "dikkat": "Düğüm derine gömülür" },
+  { "id": "sekiz-dikis", "taslak": true, "animasyon": "sekiz-dikis", "tr": "\"8\" dikiş", "en": "Figure-of-eight", "ne": "Hemostaz, fasya", "dikkat": "" },
+  { "id": "kese-agzi", "taslak": true, "animasyon": "kese-agzi", "tr": "Kese ağzı", "en": "Purse-string", "ne": "Stoma, gastrostomi, apendiks güdüğü", "dikkat": "" },
+  { "id": "retansiyon", "taslak": true, "tr": "Retansiyon dikişi", "en": "Retention suture", "ne": "Yüksek riskli karın kapama", "dikkat": "Kliniğe göre" },
+  { "id": "stapler-yapistirici-strip", "taslak": true, "tr": "Cilt stapleri, doku yapıştırıcısı, strip", "en": "Staples, tissue adhesive, adhesive strips", "ne": "Hızlı / çocuk / yüzeyel", "dikkat": "Yapıştırıcı gergin yarada kullanılmaz" }
 ]

@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { a } = Astro.props;
 const aile = veri.aileler[a.aile as keyof typeof veri.aileler] ?? a.aile;
 ---
-<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={[a.tr, a.en, a.kullanim].filter(Boolean).join(' · ')} taslak kaynaklar={KAYNAK_GRUPLARI.aletler}>
+<Duzen baslik={a.tr} ust={yol('aletler/')} aciklama={[a.tr, a.en, a.kullanim].filter(Boolean).join(' · ')} taslak={a.taslak} kaynaklar={KAYNAK_GRUPLARI.aletler}>
   <article class="alet-sayfa">
     <div class="cizim-kutu"><AletCizimi tur={a.cizim} /></div>
     <h1 class="alet-baslik">{a.tr}</h1>

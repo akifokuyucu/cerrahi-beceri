@@ -24,6 +24,7 @@ const dikisler = defineCollection({
     en: z.string(),
     ne: z.string(),
     dikkat: z.string(),
+    taslak: z.boolean().default(true), // hekim onayı bekliyor mu (false = onaylı)
     animasyon: z.string().optional(), // src/data/animasyonlar.ts kimliği
     // Sayfa başlıkları (içerik eklendikçe doldurulur; boşsa "hazırlanıyor" yazar)
     iplikIgne: z.string().optional(),
