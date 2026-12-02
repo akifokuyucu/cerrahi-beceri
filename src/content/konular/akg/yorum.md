@@ -2,7 +2,7 @@
 baslik: "Yorum"
 ozet: "Adım sırası: pH, birincil bozukluk, kompanzasyon, anyon açığı"
 sira: 2
-kaynaklar: [akg-mcmaster, akg-lsuhsc]
+kaynaklar: [akg-lsuhsc]
 ---
 
 1. pH: asidemi / alkalemi

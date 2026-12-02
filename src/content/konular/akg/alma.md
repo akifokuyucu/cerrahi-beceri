@@ -2,7 +2,7 @@
 baslik: "Alma"
 ozet: "Yer, Allen testi, teknik, bası, örneğin taşınması, komplikasyon"
 sira: 1
-kaynaklar: [akg-mcmaster, akg-lsuhsc]
+kaynaklar: [akg-lsuhsc]
 ---
 
 - Yer: önce **radyal arter**; olmazsa brakiyal ya da femoral.
