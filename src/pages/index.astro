@@ -43,7 +43,7 @@ const yakinda = BOLUMLER.filter((b) => !b.hazir);
   <h2 class="ara-baslik">Bölümler</h2>
   <nav class="bolumler">
     {hazir.map((b) => (
-      <a class="bolum hazir" href={yol(b.id + '/')}>
+      <a class="bolum hazir" href={yol(b.id + '/')} data-bolum={b.id}>
         <span class="bolum-ikon"><Ikon ad={b.ikon} boyut={26} /></span>
         <b>{b.ad}</b>
         <small>{b.ozet}</small>
@@ -55,7 +55,7 @@ const yakinda = BOLUMLER.filter((b) => !b.hazir);
   <h2 class="ara-baslik">Yakında</h2>
   <ul class="yakinda-liste">
     {yakinda.map((b) => (
-      <li><a href={yol(b.id + '/')}><Ikon ad={b.ikon} boyut={18} />{b.ad}</a></li>
+      <li><a href={yol(b.id + '/')}><span class="yakinda-ikon"><Ikon ad={b.ikon} boyut={18} /></span>{b.ad}<small class="yakinda-not">yakında</small></a></li>
     ))}
   </ul>
 
@@ -86,6 +86,15 @@ const yakinda = BOLUMLER.filter((b) => !b.hazir);
     sonuc.innerHTML = bulunan.map(({ d }) => `<li><a href="${d.u}"><span>${kacis(d.a)}<br><small>${kacis([d.b, d.s].filter(Boolean).join(' · '))}</small></span><small>›</small></a></li>`).join('');
     sonuc.hidden = bulunan.length === 0;
     yok.hidden = bulunan.length > 0;
+  });
+  // Yüzen cam görünümünde arama kutusu üstteki büyüteçle açılır (adreste ?ara varsa açık gelir)
+  const aramaAlani = document.querySelector<HTMLElement>('.arama')!;
+  const aramaAc = (odakla: boolean) => { aramaAlani.classList.add('acik'); if (odakla) girdi.focus(); };
+  if (new URLSearchParams(location.search).has('ara')) aramaAc(true);
+  document.querySelector('[data-arama-dugme]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (aramaAlani.classList.contains('acik') && document.documentElement.dataset.gorunum === 'cam-yuzen' && !girdi.value) aramaAlani.classList.remove('acik');
+    else aramaAc(true);
   });
   // Yükleme kartı: başlıktaki düğme görünür olunca kart da görünür
   const kart = document.querySelector<HTMLElement>('[data-yukle-kart]')!;

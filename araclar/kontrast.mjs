@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 const css = readFileSync(new URL('../src/styles/cam.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const koyuBas = css.indexOf('@media (prefers-color-scheme: dark)');
 const koyuSon = css.indexOf('html[data-gorunum^="cam"] body {', koyuBas);
+// cam-yuzen açık değişkenleri karanlık bloğundan önce tanımlıdır (ilk bölümde)
 const bolumler = { acik: css.slice(0, koyuBas), koyu: css.slice(koyuBas, koyuSon) };
 
 function degiskenler(metin, ad) {
@@ -30,7 +31,7 @@ const enKotu = (yazi, zeminler) => Math.min(...zeminler.map((z) => oran(renk(yaz
 
 const SIYAH = [0, 0, 0, 1], BEYAZ = [255, 255, 255, 1];
 let hata = 0;
-for (const ad of ['cam-a', 'cam-b', 'cam-c']) {
+for (const ad of ['cam-a', 'cam-b', 'cam-c', 'cam-yuzen']) {
   for (const tema of ['acik', 'koyu']) {
     const d = tema === 'koyu' ? { ...degiskenler(bolumler.acik, ad), ...degiskenler(bolumler.koyu, ad) } : degiskenler(bolumler.acik, ad);
     const vurguYazi = d['vurgu-yazi'] ?? (tema === 'koyu' ? '#062320' : '#ffffff');

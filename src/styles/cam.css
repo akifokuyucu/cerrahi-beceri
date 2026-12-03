@@ -55,7 +55,27 @@ html[data-gorunum="cam-c"] {
   --gezinme: rgba(244, 248, 249, .86); --gezinme-opak: #f4f8f9;
   --yazi: #101b1b; --soluk: #415250; --vurgu: #0c544f; --cizgi: rgba(15, 92, 87, .22); --yuzey: #ffffff; --yuzey2: #e4eced; --zemin: #f3f7f8;
 }
+html[data-gorunum="cam-yuzen"] {
+  --taban: #cfe0f2;
+  --lekeler: linear-gradient(170deg, #bfe9e2 0%, #cfd8ff 48%, #f3d7ee 100%);
+  --kart: rgba(255, 255, 255, .80); --okuma: rgba(255, 255, 255, .84); --hucre: rgba(255, 255, 255, .92);
+  --sade: #f4f7fb; --opak: #ffffff; --kenar: rgba(255, 255, 255, .95);
+  --golge: 0 4px 18px rgba(30, 50, 90, .09);
+  --cubuk: rgba(255, 255, 255, .80); --cubuk-yazi: #101b1b; --cubuk-opak: #eef6f7; --bulanik: 20px;
+  --gezinme: rgba(255, 255, 255, .82); --gezinme-opak: #f5f3fb;
+  --yazi: #101b1b; --soluk: #324347; --vurgu: #0c504b; --cizgi: rgba(20, 50, 70, .13); --yuzey: #ffffff; --yuzey2: #e7edf6; --zemin: #f4f7fb;
+}
 @media (prefers-color-scheme: dark) {
+  html[data-gorunum="cam-yuzen"] {
+    --taban: #11182c;
+    --lekeler: linear-gradient(170deg, #0c2422 0%, #131a38 48%, #2a1730 100%);
+    --kart: rgba(30, 40, 54, .80); --okuma: rgba(24, 33, 46, .86); --hucre: rgba(28, 38, 52, .93);
+    --sade: #121a27; --opak: #18212e; --kenar: rgba(255, 255, 255, .14);
+    --golge: 0 6px 22px rgba(0, 0, 0, .30);
+    --cubuk: rgba(30, 40, 54, .82); --cubuk-yazi: #eef5f6; --cubuk-opak: #1b2634;
+    --gezinme: rgba(28, 38, 52, .86); --gezinme-opak: #1b2634;
+    --yazi: #eef5f6; --soluk: #c3d1d6; --vurgu: #6fdccf; --cizgi: rgba(255, 255, 255, .12); --yuzey: #18212e; --yuzey2: #243044; --zemin: #121a27;
+  }
   html[data-gorunum="cam-a"] {
     --taban: #0d1618;
     --lekeler: linear-gradient(160deg, #0b1716 0%, #0f1727 52%, #18121f 100%);
@@ -145,6 +165,81 @@ html[data-gorunum^="cam"] :is(.alt-gezinme, .ios-kutu) {
   background: var(--gezinme); border-color: var(--kenar);
   -webkit-backdrop-filter: blur(var(--bulanik)) saturate(150%); backdrop-filter: blur(var(--bulanik)) saturate(150%);
 }
+
+/* =====================================================================================
+   Yüzen cam ("cam-yuzen"): cam yalnız gezinme katmanında; içerik gruplu, sıkışık listelerde.
+   ===================================================================================== */
+html[data-gorunum="cam-yuzen"] body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+html[data-gorunum="cam-yuzen"] main { padding: 10px 12px 12px; }
+
+/* Yüzen üst kapsül */
+html[data-gorunum="cam-yuzen"] .ust {
+  top: calc(10px + env(safe-area-inset-top)); margin: calc(10px + env(safe-area-inset-top)) auto 0; width: calc(100% - 24px); max-width: 696px;
+  min-height: 50px; padding: 4px 6px 4px 16px; border-radius: 999px; border: 1px solid var(--kenar);
+  box-shadow: 0 10px 30px rgba(30, 50, 90, .16), inset 0 1px 1px var(--kenar);
+}
+html[data-gorunum="cam-yuzen"] .ust-simge { display: none; }
+html[data-gorunum="cam-yuzen"] .ust-ad { font-size: 1rem; font-weight: 700; }
+html[data-gorunum="cam-yuzen"] .geri { margin-left: -10px; width: 40px; height: 40px; border-radius: 999px; background: var(--kart); border: 1px solid var(--kenar); }
+html[data-gorunum="cam-yuzen"] .ust-ara {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: 999px; background: var(--kart); border: 1px solid var(--kenar); color: inherit;
+}
+html[data-gorunum="cam-yuzen"] .yukle-dugmesi { border-color: var(--cizgi); }
+
+/* Yüzen alt kapsül */
+html[data-gorunum="cam-yuzen"] .alt-gezinme {
+  left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; border-radius: 999px;
+  border: 1px solid var(--kenar); box-shadow: 0 10px 30px rgba(30, 50, 90, .20), inset 0 1px 1px var(--kenar);
+}
+html[data-gorunum="cam-yuzen"] .alt-gezinme a { border-radius: 999px; padding: 6px 0 5px; min-height: 48px; justify-content: center; }
+html[data-gorunum="cam-yuzen"] .alt-gezinme a.etkin { background: var(--kart); }
+@media (min-width: 900px) { html[data-gorunum="cam-yuzen"] .alt-gezinme { left: 50%; right: auto; width: 560px; border-bottom: 1px solid var(--kenar); border-radius: 999px; } }
+html[data-gorunum="cam-yuzen"] .ios-kutu { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+/* Ana sayfa: gruplu liste */
+html[data-gorunum="cam-yuzen"] .karsilama { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+html[data-gorunum="cam-yuzen"] .arama { display: none; }
+html[data-gorunum="cam-yuzen"] .arama.acik { display: block; }
+html[data-gorunum="cam-yuzen"] .ara-baslik { margin: 8px 10px 6px; text-transform: none; letter-spacing: 0; font-size: .82rem; font-weight: 600; }
+html[data-gorunum="cam-yuzen"] .bolumler { display: block; background: var(--okuma); border: 1px solid var(--kenar); border-radius: 24px; overflow: hidden; box-shadow: var(--golge); }
+html[data-gorunum="cam-yuzen"] .bolumler .bolum {
+  flex-direction: row; align-items: center; gap: 12px; min-height: 52px; padding: 7px 14px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--cizgi); border-radius: 0; box-shadow: none;
+}
+html[data-gorunum="cam-yuzen"] .bolumler .bolum:last-child { border-bottom: 0; }
+html[data-gorunum="cam-yuzen"] .bolum b { font-size: .98rem; }
+html[data-gorunum="cam-yuzen"] .bolum small { display: none; }
+html[data-gorunum="cam-yuzen"] .bolum .etiket { align-self: center; margin: 0 0 0 auto; background: transparent; padding: 0; font-size: .82rem; white-space: nowrap; color: var(--soluk); }
+html[data-gorunum="cam-yuzen"] .bolum::after { content: '\203A'; color: var(--soluk); font-size: 1.1rem; }
+html[data-gorunum="cam-yuzen"] .bolum-ikon, html[data-gorunum="cam-yuzen"] .yakinda-ikon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; margin: 0;
+  border-radius: 11px; background: #64748b; color: #fff;
+}
+html[data-gorunum="cam-yuzen"] [data-bolum="aletler"] .bolum-ikon { background: #0f766e; }
+html[data-gorunum="cam-yuzen"] [data-bolum="dugum"] .bolum-ikon { background: #7c3aed; }
+html[data-gorunum="cam-yuzen"] [data-bolum="materyal"] .bolum-ikon { background: #b45309; }
+html[data-gorunum="cam-yuzen"] [data-bolum="dikis"] .bolum-ikon { background: #1d4ed8; }
+html[data-gorunum="cam-yuzen"] [data-bolum="yaklasim"] .bolum-ikon { background: #be185d; }
+html[data-gorunum="cam-yuzen"] [data-bolum="bakim"] .bolum-ikon { background: #0369a1; }
+html[data-gorunum="cam-yuzen"] [data-bolum="akg"] .bolum-ikon { background: #b91c1c; }
+html[data-gorunum="cam-yuzen"] .yakinda-liste { display: block; background: var(--okuma); border: 1px solid var(--kenar); border-radius: 24px; overflow: hidden; box-shadow: var(--golge); }
+html[data-gorunum="cam-yuzen"] .yakinda-liste li { border-bottom: 1px solid var(--cizgi); }
+html[data-gorunum="cam-yuzen"] .yakinda-liste li:last-child { border-bottom: 0; }
+html[data-gorunum="cam-yuzen"] .yakinda-liste.yakinda-liste li a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 7px 14px; border: 0; border-radius: 0; background: transparent; font-size: .95rem; color: var(--yazi); }
+html[data-gorunum="cam-yuzen"] .yakinda-not { display: inline; margin-left: auto; font-size: .82rem; color: var(--soluk); }
+
+/* İçerik: gruplu yüzeyler, sıkışık satırlar */
+html[data-gorunum="cam-yuzen"] .metin, html[data-gorunum="cam-yuzen"] .liste { border-radius: 22px; }
+html[data-gorunum="cam-yuzen"] .metin { margin-top: 12px; line-height: 1.55; }
+html[data-gorunum="cam-yuzen"] .liste li a { min-height: 50px; padding: 7px 2px; }
+html[data-gorunum="cam-yuzen"] .metin > ul { list-style: none; padding: 0; margin: 6px -14px; }
+html[data-gorunum="cam-yuzen"] .metin > ul > li { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--cizgi); }
+html[data-gorunum="cam-yuzen"] .metin > ul > li:last-child { border-bottom: 0; }
+html[data-gorunum="cam-yuzen"] .teknik-bilgi, html[data-gorunum="cam-yuzen"] .kutu, html[data-gorunum="cam-yuzen"] .animasyon, html[data-gorunum="cam-yuzen"] .alet-sayfa, html[data-gorunum="cam-yuzen"] .yuz, html[data-gorunum="cam-yuzen"] .arama-sonuc { border-radius: 22px; }
+html[data-gorunum="cam-yuzen"] .alt { border-radius: 22px; margin: 6px 12px 14px; }
+@media (min-width: 720px) { html[data-gorunum="cam-yuzen"] .alt { margin-left: auto; margin-right: auto; } }
+html[data-gorunum="cam-yuzen"] .dugme:not(.ana) { border-color: var(--cizgi); }
 
 /* ---------------- Yedekler ---------------- */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

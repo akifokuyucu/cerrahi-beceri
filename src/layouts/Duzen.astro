@@ -70,6 +70,7 @@ const etkin = (g: string) => (g === '' ? yerel === '' : yerel.startsWith(g));
       : <img class="ust-simge" src={yol('simge/simge-48.png')} alt="" width="28" height="28">}
     <a class="ust-ad" href={yol()}>{baslik}</a>
     <button class="yukle-dugmesi" type="button" data-yukle hidden><Ikon ad="indir" boyut={18} /> Yükle</button>
+    <a class="ust-ara" href={yol() + '?ara'} data-arama-dugme aria-label="Sitede ara"><Ikon ad="ara" boyut={20} /></a>
   </header>
   <main>
     {taslak && TASLAK_ETIKETI && <p class="taslak-etiketi">Taslak, hekim onayı bekliyor</p>}
