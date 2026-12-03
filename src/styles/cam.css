@@ -1,0 +1,161 @@
+/* =====================================================================================
+   Camsı görünümler: html[data-gorunum="cam-a" | "cam-b" | "cam-c"]. "duz" görünümüne dokunmaz.
+   Seçim: src/data/ayarlar.ts → GORUNUM. Kontrast ölçümü: node araclar/kontrast.mjs
+
+   Kurallar
+   - Okunabilirlik önce: uzun metin ve tabloların arkası "okuma" yüzeyi (en az %86 opak).
+   - Bulanıklık (backdrop-filter) yalnız sabit duran üç öğede: üst çubuk, alt gezinme, iPhone kutusu.
+     Kayan kartlarda bulanıklık yok (telefonda kaydırma takılmasın). Zemin hareketsiz.
+   - Animasyon çizimlerinin zemini düz ve opak.
+   ===================================================================================== */
+
+/* ---------------- Değişkenler: varyant × tema ----------------
+   --taban       : sayfa zemininin düz rengi
+   --lekeler     : zemin üstüne degrade / renk lekeleri (sabit)
+   --kart        : yarı saydam kart yüzeyi
+   --okuma       : metin ve tablo arkasındaki yüzey (daha opak)
+   --hucre       : tablo hücresi
+   --sade        : çizim ve adım yazısı zemini (opak)
+   --opak        : saydamlık istenmediğinde / desteklenmediğinde kullanılan yüzey
+   --kenar       : cam kenarı
+   --cubuk       : üst çubuk; --cubuk-yazi: üstündeki yazı; --cubuk-opak: yedek
+   --gezinme     : alt gezinme; --gezinme-opak: yedek
+*/
+html[data-gorunum="cam-a"] {
+  --taban: #eaf3f4;
+  --lekeler: linear-gradient(160deg, #e6f4f1 0%, #e9eefc 52%, #f6edf6 100%);
+  --kart: rgba(255, 255, 255, .66); --okuma: rgba(255, 255, 255, .88); --hucre: rgba(255, 255, 255, .92);
+  --sade: #f5f8f8; --opak: #ffffff; --kenar: rgba(15, 92, 87, .16);
+  --golge: 0 1px 2px rgba(15, 40, 38, .06), 0 6px 20px rgba(15, 60, 70, .07);
+  --cubuk: rgba(15, 92, 87, .90); --cubuk-yazi: #ffffff; --cubuk-opak: #12655f; --bulanik: 10px;
+  --gezinme: rgba(255, 255, 255, .86); --gezinme-opak: #ffffff;
+  --yazi: #15201f; --soluk: #455553; --vurgu: #0f5c57; --cizgi: rgba(21, 60, 58, .16); --yuzey: #ffffff; --yuzey2: #e8efef; --zemin: #f5f8f8;
+}
+html[data-gorunum="cam-b"] {
+  --taban: #eef3f6;
+  --lekeler:
+    radial-gradient(60vmax 46vmax at 0% 8%, #8fe3d5 0%, rgba(143, 227, 213, 0) 70%),
+    radial-gradient(56vmax 48vmax at 102% 28%, #b4c1ff 0%, rgba(180, 193, 255, 0) 70%),
+    radial-gradient(54vmax 44vmax at 8% 82%, #ffc9e0 0%, rgba(255, 201, 224, 0) 70%),
+    radial-gradient(50vmax 40vmax at 100% 100%, #ffe3ab 0%, rgba(255, 227, 171, 0) 70%);
+  --kart: rgba(255, 255, 255, .54); --okuma: rgba(255, 255, 255, .86); --hucre: rgba(255, 255, 255, .92);
+  --sade: #f5f8f9; --opak: #ffffff; --kenar: rgba(255, 255, 255, .85);
+  --golge: 0 8px 28px rgba(40, 60, 110, .14), inset 0 1px 0 rgba(255, 255, 255, .8);
+  --cubuk: rgba(15, 92, 87, .84); --cubuk-yazi: #ffffff; --cubuk-opak: #14665f; --bulanik: 20px;
+  --gezinme: rgba(255, 255, 255, .78); --gezinme-opak: #ffffff;
+  --yazi: #121c1c; --soluk: #3a4947; --vurgu: #0c504b; --cizgi: rgba(25, 45, 80, .16); --yuzey: #ffffff; --yuzey2: #e9eef3; --zemin: #f5f8f9;
+}
+html[data-gorunum="cam-c"] {
+  --taban: #e9eff1;
+  --lekeler: linear-gradient(180deg, #eef4f5 0%, #dde8ea 100%);
+  --kart: rgba(255, 255, 255, .70); --okuma: rgba(255, 255, 255, .92); --hucre: rgba(255, 255, 255, .95);
+  --sade: #f3f7f8; --opak: #ffffff; --kenar: rgba(15, 92, 87, .46);
+  --golge: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 16px rgba(15, 60, 60, .08);
+  --cubuk: rgba(244, 248, 249, .86); --cubuk-yazi: #0e2b29; --cubuk-opak: #f4f8f9; --bulanik: 14px;
+  --gezinme: rgba(244, 248, 249, .86); --gezinme-opak: #f4f8f9;
+  --yazi: #101b1b; --soluk: #415250; --vurgu: #0c544f; --cizgi: rgba(15, 92, 87, .22); --yuzey: #ffffff; --yuzey2: #e4eced; --zemin: #f3f7f8;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-gorunum="cam-a"] {
+    --taban: #0d1618;
+    --lekeler: linear-gradient(160deg, #0b1716 0%, #0f1727 52%, #18121f 100%);
+    --kart: rgba(255, 255, 255, .06); --okuma: rgba(24, 36, 35, .90); --hucre: rgba(27, 40, 39, .94);
+    --sade: #111c1c; --opak: #16221f; --kenar: rgba(255, 255, 255, .13);
+    --golge: 0 6px 20px rgba(0, 0, 0, .25);
+    --cubuk: rgba(18, 40, 37, .88); --cubuk-yazi: #e8f3f1; --cubuk-opak: #122825;
+    --gezinme: rgba(16, 28, 27, .88); --gezinme-opak: #101c1b;
+    --yazi: #e8f1ef; --soluk: #a9bcb9; --vurgu: #5ccbc0; --cizgi: rgba(255, 255, 255, .13); --yuzey: #16221f; --yuzey2: #1f2e2c; --zemin: #111c1c;
+  }
+  html[data-gorunum="cam-b"] {
+    --taban: #0a1118;
+    --lekeler:
+      radial-gradient(60vmax 46vmax at 0% 8%, #0f5048 0%, rgba(15, 80, 72, 0) 70%),
+      radial-gradient(56vmax 48vmax at 102% 28%, #222f6e 0%, rgba(34, 47, 110, 0) 70%),
+      radial-gradient(54vmax 44vmax at 8% 82%, #4c1a46 0%, rgba(76, 26, 70, 0) 70%),
+      radial-gradient(50vmax 40vmax at 100% 100%, #46350e 0%, rgba(70, 53, 14, 0) 70%);
+    --kart: rgba(22, 32, 44, .52); --okuma: rgba(15, 23, 31, .87); --hucre: rgba(19, 28, 37, .93);
+    --sade: #101922; --opak: #131c26; --kenar: rgba(255, 255, 255, .17);
+    --golge: 0 8px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+    --cubuk: rgba(11, 58, 53, .80); --cubuk-yazi: #effaf8; --cubuk-opak: #0b3a35;
+    --gezinme: rgba(12, 20, 28, .80); --gezinme-opak: #0c141c;
+    --yazi: #eef4f6; --soluk: #c0d0d3; --vurgu: #6bd8cb; --cizgi: rgba(255, 255, 255, .15); --yuzey: #131c26; --yuzey2: #1d2937; --zemin: #101922;
+  }
+  html[data-gorunum="cam-c"] {
+    --taban: #070b0e;
+    --lekeler: linear-gradient(180deg, #0a1215 0%, #06090c 100%);
+    --kart: rgba(255, 255, 255, .045); --okuma: rgba(15, 23, 27, .93); --hucre: rgba(18, 27, 31, .96);
+    --sade: #0b1215; --opak: #0f171b; --kenar: rgba(126, 236, 220, .34);
+    --golge: inset 0 1px 0 rgba(190, 255, 245, .14), 0 0 18px rgba(80, 220, 200, .07);
+    --cubuk: rgba(10, 18, 20, .82); --cubuk-yazi: #e9fffb; --cubuk-opak: #0a1214;
+    --gezinme: rgba(10, 18, 20, .82); --gezinme-opak: #0a1214;
+    --yazi: #eaf5f3; --soluk: #a7bdb9; --vurgu: #6fe3d4; --cizgi: rgba(126, 236, 220, .18); --yuzey: #0f171b; --yuzey2: #18252a; --zemin: #0b1215; --vurgu-yazi: #04201d;
+  }
+}
+
+/* ---------------- Zemin: sabit, hareketsiz ---------------- */
+html[data-gorunum^="cam"] body { background: var(--taban); }
+html[data-gorunum^="cam"] body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--lekeler);
+}
+
+/* ---------------- Yarı saydam kartlar (bulanıklık yok) ---------------- */
+html[data-gorunum^="cam"] :is(.bolum, .arama-kutu, .yukle-kart, .dugme:not(.ana), .yakinda-liste a, .karsilama) {
+  background: var(--kart); border: 1px solid var(--kenar);
+}
+html[data-gorunum^="cam"] :is(.bolum, .karsilama) { box-shadow: var(--golge); }
+html[data-gorunum^="cam"] .karsilama { border-radius: 18px; padding: 8px 14px 2px; margin-bottom: 14px; }
+html[data-gorunum="cam-b"] .bolum { border-radius: 20px; }
+
+/* ---------------- Okuma yüzeyleri: metin, liste, tablo, kart ---------------- */
+html[data-gorunum^="cam"] :is(.metin, .liste, .alet-sayfa, .teknik-bilgi, .kutu, .animasyon, .yuz, .alt, .arama-sonuc) {
+  background: var(--okuma); border: 1px solid var(--kenar); box-shadow: var(--golge);
+}
+html[data-gorunum^="cam"] :is(.metin, .liste) { border-radius: 16px; }
+html[data-gorunum^="cam"] .metin { padding: 4px 14px 10px; }
+html[data-gorunum^="cam"] .metin > :first-child { margin-top: 10px; }
+html[data-gorunum^="cam"] .liste { padding: 0 12px; }
+html[data-gorunum^="cam"] .liste li:last-child { border-bottom: 0; }
+html[data-gorunum^="cam"] .kutu { border-left: 4px solid var(--vurgu); }
+html[data-gorunum^="cam"] .kutu .metin { background: transparent; border: 0; box-shadow: none; padding: 0; }
+html[data-gorunum^="cam"] .metin .animasyon { margin-left: -15px; margin-right: -15px; }
+html[data-gorunum^="cam"] .alt { margin: 12px 16px 20px; padding: 12px 14px; border-radius: 16px; max-width: 688px; }
+@media (min-width: 720px) { html[data-gorunum^="cam"] .alt { margin-left: auto; margin-right: auto; } }
+
+/* Tablolar: panelin iç boşluğunu geri alır, telefonda daha geniş görünür */
+html[data-gorunum^="cam"] .metin .tablo-kutu { margin-left: -10px; margin-right: -10px; }
+html[data-gorunum^="cam"] .metin td { background: var(--hucre); }
+html[data-gorunum^="cam"] .metin th { background: var(--yuzey2); }
+html[data-gorunum^="cam"] .tablo-kutu.kaydir td:first-child { background: var(--yuzey2); }
+html[data-gorunum^="cam"] .tablo-kutu.kaydir th:first-child { background: var(--yuzey2); }
+
+/* Animasyon: çizim ve adım yazısı düz zeminde */
+html[data-gorunum^="cam"] .animasyon :is(.gorunum, .adim-yazi) { background: var(--sade); box-shadow: none; }
+html[data-gorunum^="cam"] .animasyon .gorunum { border: 0; }
+
+/* ---------------- Buzlu çubuklar (bulanıklık yalnız burada) ---------------- */
+html[data-gorunum^="cam"] .ust {
+  background: var(--cubuk); color: var(--cubuk-yazi); border-bottom: 1px solid var(--kenar);
+  -webkit-backdrop-filter: blur(var(--bulanik)) saturate(150%); backdrop-filter: blur(var(--bulanik)) saturate(150%);
+}
+html[data-gorunum^="cam"] .yukle-dugmesi { border-color: currentColor; }
+html[data-gorunum^="cam"] :is(.alt-gezinme, .ios-kutu) {
+  background: var(--gezinme); border-color: var(--kenar);
+  -webkit-backdrop-filter: blur(var(--bulanik)) saturate(150%); backdrop-filter: blur(var(--bulanik)) saturate(150%);
+}
+
+/* ---------------- Yedekler ---------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-gorunum^="cam"] .ust { background: var(--cubuk-opak); }
+  html[data-gorunum^="cam"] :is(.alt-gezinme, .ios-kutu) { background: var(--gezinme-opak); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-gorunum^="cam"] body::before { display: none; }
+  html[data-gorunum^="cam"] :is(.bolum, .arama-kutu, .yukle-kart, .dugme:not(.ana), .yakinda-liste a, .karsilama,
+    .metin, .liste, .alet-sayfa, .teknik-bilgi, .kutu, .animasyon, .yuz, .alt, .arama-sonuc) { background: var(--opak); }
+  html[data-gorunum^="cam"] .metin td { background: var(--opak); }
+  html[data-gorunum^="cam"] .ust { background: var(--cubuk-opak); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-gorunum^="cam"] :is(.alt-gezinme, .ios-kutu) { background: var(--gezinme-opak); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-gorunum^="cam"] * { transition: none !important; scroll-behavior: auto; }
+}

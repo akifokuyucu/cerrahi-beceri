@@ -10,4 +10,6 @@ export default defineConfig({
   base: process.env.SITE_BASE || '/',
   trailingSlash: 'always',
   output: 'static',
+  // CSS hedefi: eski iOS Safari için -webkit-backdrop-filter gibi önekler derlemede silinmesin.
+  vite: { build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari15'] } },
 });
