@@ -53,7 +53,8 @@ for (const ad of ['cam-a', 'cam-b', 'cam-c', 'cam-yuzen']) {
       ['animasyon adım yazısı', Math.min(enKotu(d.yazi, [renk(d.sade)]), enKotu(d.soluk, [renk(d.sade)]))],
       ['üst çubuk yazısı', enKotu(d['cubuk-yazi'], cubukAlti('cubuk'))],
       ['alt gezinme: yazı', enKotu(d.soluk, cubukAlti('gezinme'))],
-      ['alt gezinme: etkin', enKotu(d.vurgu, cubukAlti('gezinme'))],
+      // cam-yuzen'de etkin sekme dolu vurgu rengindedir
+      ['alt gezinme: etkin', ad === 'cam-yuzen' ? oran(renk(vurguYazi), renk(d.vurgu)) : enKotu(d.vurgu, cubukAlti('gezinme'))],
       ['ana düğme', oran(renk(vurguYazi), renk(d.vurgu))],
     ];
     console.log(`\n== ${ad} (${tema === 'acik' ? 'açık' : 'karanlık'})`);

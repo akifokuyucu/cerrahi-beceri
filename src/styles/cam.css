@@ -193,7 +193,8 @@ html[data-gorunum="cam-yuzen"] .alt-gezinme {
   border: 1px solid var(--kenar); box-shadow: 0 10px 30px rgba(30, 50, 90, .20), inset 0 1px 1px var(--kenar);
 }
 html[data-gorunum="cam-yuzen"] .alt-gezinme a { border-radius: 999px; padding: 6px 0 5px; min-height: 48px; justify-content: center; }
-html[data-gorunum="cam-yuzen"] .alt-gezinme a.etkin { background: var(--kart); }
+/* Bulunulan sayfa: dolu vurgu rengi, bir bakışta seçilir */
+html[data-gorunum="cam-yuzen"] .alt-gezinme a.etkin { background: var(--vurgu); color: var(--vurgu-yazi); box-shadow: 0 4px 12px rgba(10, 60, 55, .28); }
 @media (min-width: 900px) { html[data-gorunum="cam-yuzen"] .alt-gezinme { left: 50%; right: auto; width: 560px; border-bottom: 1px solid var(--kenar); border-radius: 999px; } }
 html[data-gorunum="cam-yuzen"] .ios-kutu { bottom: calc(86px + env(safe-area-inset-bottom)); }
 
