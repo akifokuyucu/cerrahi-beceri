@@ -132,6 +132,9 @@ html[data-gorunum^="cam"] .tablo-kutu.kaydir th:first-child { background: var(--
 html[data-gorunum^="cam"] .animasyon :is(.gorunum, .adim-yazi) { background: var(--sade); box-shadow: none; }
 html[data-gorunum^="cam"] .animasyon .gorunum { border: 0; }
 
+/* Animasyon kartı beyaza yakın olduğu için beyaz cam kenarı görünmez; düğmeler belli olsun diye ince çizgi */
+html[data-gorunum^="cam"] .animasyon .dugme:not(.ana) { border-color: var(--cizgi); }
+
 /* ---------------- Buzlu çubuklar (bulanıklık yalnız burada) ---------------- */
 html[data-gorunum^="cam"] .ust {
   background: var(--cubuk); color: var(--cubuk-yazi); border-bottom: 1px solid var(--kenar);
