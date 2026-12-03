@@ -163,7 +163,9 @@ main { max-width: 720px; margin: 0 auto; padding: 16px; outline: none; }
   display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 2px;
   color: inherit; text-decoration: none;
 }
-.liste li small { color: var(--soluk); white-space: nowrap; }
+.liste li small { color: var(--soluk); }
+.liste li a > span { min-width: 0; }
+.liste li a > small:last-child { white-space: nowrap; } /* yalnız sağdaki etiket / ok; alt yazı alt satıra geçebilir */
 .liste li.secili { font-weight: 600; }
 
 .yakinda-sayfa { text-align: center; padding: 40px 10px; color: var(--soluk); }
